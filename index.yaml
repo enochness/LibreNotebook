@@ -205,7 +205,7 @@ parts:
       - id: qym
         title: "Extrema and Lagrange Multiplier"
         sections:
-          - { id: 26ksftm, status: "0.0",
+          - { id: 26ksftm, status: "===",
               title: "Maximum and Minimum" }
 
 
