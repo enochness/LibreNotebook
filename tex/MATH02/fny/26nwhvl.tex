@@ -151,7 +151,7 @@ As you can see above, matrix multiplication is not defined
 elementwise unlike addition and scalar multiplication. First,
 take a look at the following formula for individual elements.
 
-\begin{theorem}{}{Matrix Multiplication}
+\begin{definition}{}{Matrix Multiplication}
 For matrices $[a_{ij}]_{m \times n}$ and $[b_{ij}]_{n \times p}$,
 the elements $c_{ij}$ of the product matrix $[c_{ij}]_{m \times p}$
 are defined as the following expression.
@@ -159,7 +159,7 @@ are defined as the following expression.
 c_{ij}
 = \sum_{k=1}^{n} a_{ik} b_{kj}
 \]
-\end{theorem}
+\end{definition}
 
 Let's take a look at an example to see how this works.
 
@@ -243,20 +243,20 @@ Consider the following computation.
 It is important to note that matrix multiplication applies under
 a specific condition.
 
-\begin{theorem}{}{Condition for Matrix Multiplication}
+\begin{important}
 For matrices $A_{m \times n}$ and $B_{p \times q}$, the matrices
 can be multiplied if and only if $n = p$. The resulting matrix
 will have order $m \times q$.
-\end{theorem}
+\end{important}
 
 I believe the condition above is somewhat self-evident. When the
 condition above is not met, we say the product is \textbf{undefined}.
 Continuing from this condition, we could get an interesting property.
 
-\begin{theorem}{}{Commutativity of Matrix Multiplication}
+\begin{corollary}{}{Commutativity of Matrix Multiplication}
 Matrix multiplication is not commutative, i.e. for matrices $A$ and
 $B$, it is not necessarily true that $AB = BA$.
-\end{theorem}
+\end{corollary}
 \begin{proof}
 I will leave a more formal proof for the readers. However, I believe
 this is self-evident as for matrices $A_{m \times n}$ and

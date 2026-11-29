@@ -3,23 +3,26 @@
 # LibreNotebook
 
 *[LibreNotebook](https://librenotebook.enochyu.com/)* is Enoch Yu's
-giant open source notebook that is entirely human-written.
+giant open source notebook.
 
 ## About
 
-*LibreNotebook* is a open source notebook that I write as
-I explore different topics of my interest. I personally learn
-the best when I explain the contents, so I naturally write
-my notes as if I am explaining the topics to other people.
-Although *LibreNotebook* reflects my fields of interest,
-I strive to include thorough insights whenever possible.
+Hey there! Welcome to *LibreNotebook*, an open source notebook that
+I write as I explore various fields of interests. It currently
+reflects my fields of interest, but it aims to make difficult
+concepts more accessible by providing personal understandings and
+explanations that differs from traditional textbook or AI generated
+explanations. Yes, that's right. No LLM was used in writing and
+creating *LibreNotebook*. I don't hate AI, but I want to make sure
+that *LibreNotebook* is written by a human who is breathing on Earth.
 
-Having said that, *LibreNotebook* is not meant to replace
-textbooks nor dedicated resources. Rather, it is intended
-to encourage and accelerate open education by returning
-the knowledge and skills that I received from public resources.
-For anyone interested in the topics in the notes, I hope
-*LibreNotebook* serve as a useful resource.
+Having said that, *LibreNotebook* is not meant to replace textbooks
+nor dedicated resources. The amount of depth and the process of
+publishing contents are not comparable. Rather, it is a personal
+appreciation towards open education and an effort to inspire others
+by returning skills and knowledge that I received from the public.
+Ultimately, *LibreNotebook* is a passion towards learning,
+open education, and the sharing of knowledge. Hope you enjoy it!
 
 ### Access
 

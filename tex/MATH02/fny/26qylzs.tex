@@ -416,10 +416,10 @@ Thus $\det(EA) = \det(A) = \det(E) \det(A)$.
 With the three lemmas above, we can establish an important theorem
 that links the determinants of a matrix and an elementary matrix.
 
-\begin{theorem}{}{Elementary Matrices and Determinants}
+\begin{lemma}{}{Elementary Matrices and Determinants}
 For a matrix $A_{n \times n}$ and any elementary matrix $E$ of the
 same order, $\det(EA) = \det(E) \det(A)$.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 By definition, there exists three different elementary matrices that
 interchanges rows, scales a row, or add a scaled row to the other.
@@ -471,7 +471,7 @@ Continuing, the case for invertible $A$ can be proven. By definition,
 if $A$ is invertible, then it can be represented as a product of
 sequence of elementary matrices $E_1, \ldots, E_k$. Therefore,
 $\det(AB) = \det(E_1 \cdots E_k B) = \det(E_1 \cdots E_k) \det(B) =
-\det(A) \det(B)$ by Theorem \ref{theo:Elementary Matrices and
+\det(A) \det(B)$ by Lemma \ref{lem:Elementary Matrices and
 Determinants}. Thus, the theorem holds.
 \end{proof}
 

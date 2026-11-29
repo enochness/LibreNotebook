@@ -148,10 +148,10 @@ additive identity element in a vector space is false.
 Continuing from the uniqueness of the zero vector in a vector space,
 we can assert the following theorem.
 
-\begin{theorem}{}{Uniqueness of Additive Inverse}
+\begin{lemma}{}{Uniqueness of Additive Inverse}
 For all $u \in V$ for any vector space $V$, $v \in V$ such that
 $u \oplus v = 0$ is unique.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 For the sake of contradiction, assume $v, w \in V$ are distinct
 additive inverses of $u$. By definition and properties of vector
@@ -172,10 +172,10 @@ additive inverse of a vector in vector spaces is false.
 Just as $x = 0$ if $x + x = x$, we could do similar things in vector
 spaces.
 
-\begin{theorem}{}{Property of Zero Vectors I}
+\begin{lemma}{}{Property of Zero Vectors I}
 For all $v \in V$ and any vector space $V$, $v \oplus v = v$ if and
 only if $v = 0$.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 First, the first half of the statement can be proven. Consider the
 following equations.
@@ -212,7 +212,7 @@ Consider the following equation.
 = (0 + 0) \odot u
 = 0 \odot u \oplus 0 \odot u
 \]
-By Theorem \ref{theo:Property of Zero Vectors I}, $0 \odot u =
+By Lemma \ref{lem:Property of Zero Vectors I}, $0 \odot u =
 \mathbf{0}$.
 \end{proof}
 
@@ -225,7 +225,7 @@ Consider the following equation.
 = \alpha \odot (\mathbf{0} \oplus \mathbf{0})
 = \alpha \odot \mathbf{0} \oplus \alpha \odot \mathbf{0}
 \]
-By Theorem \ref{theo:Property of Zero Vectors I}, $\alpha \odot
+By Lemma \ref{lem:Property of Zero Vectors I}, $\alpha \odot
 \mathbf{0} = \mathbf{0}$
 \end{proof}
 
@@ -242,8 +242,8 @@ Below is the proof for the fourth one.
 
 \begin{proof}
 Notice that $-(-u)$ is the additive inverse of $-u$. However, by
-definition, $u$ is the additive inverse of $-u$. By Theorem
-\ref{theo:Uniqueness of Additive Inverse}, $u = -(-u)$.
+definition, $u$ is the additive inverse of $-u$. By Lemma
+\ref{lem:Uniqueness of Additive Inverse}, $u = -(-u)$.
 \end{proof}
 
 Finally, let's prove the last property.

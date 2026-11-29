@@ -947,12 +947,12 @@ image of a linear transformation appear to be totally unrelated,
 they are somehow related. Below is another theorem that connects
 the bases of the kernel and the image of a linear transformation.
 
-\begin{theorem}{}{Basis of the Kernel and the Image}
+\begin{lemma}{}{Basis of the Kernel and the Image}
 Let $\{ v_1, \ldots, v_k \}$ be the basis of the kernel of a
 linear transformation $T: V \to W$. If $\{ v_1, \ldots, v_k, \ldots
 v_n \}$ is a basis for $V$, then a basis of $\Im(T)$ is $\{ Tv_{k+1},
 \ldots, Tv_n \}$.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 To prove that $\{ Tv_{k+1}, \ldots, Tv_n \}$ is a basis of $\Im(T)$,
 it suffices to show that the set of vectors is linearly independent
@@ -999,7 +999,7 @@ is true for a linear transformation $T: V \to W$.
 \]
 \end{theorem}
 \begin{proof}
-Let $k = \dim(\ker(T))$ and $n = \dim(V)$. By Theorem \ref{theo:Basis
+Let $k = \dim(\ker(T))$ and $n = \dim(V)$. By Lemma \ref{lem:Basis
 of the Kernel and the Image}, there exists a basis for $\Im(T)$ with
 $n - k$ vectors, or $\Rank(T) = \dim(\Im(T)) = n - k$. Thus,
 $\Rank(T) + \Null(T) = n - k + k = n = \dim(V)$.
@@ -1023,10 +1023,10 @@ Thus, $\ker(T)$ must only contain the zero vector.
 
 Continuing, below is another theorem on injection and surjection.
 
-\begin{theorem}{}{Injection and Surjection of a Linear Transformation}
+\begin{corollary}{}{}
 For a linear transformation $T: V \to W$ with $\dim(V) = \dim(W) = n$,
 $T$ is injective if and only if $T$ is surjective.
-\end{theorem}
+\end{corollary}
 \begin{proof}
 By Theorem \ref{theo:Linear Transformation and Injection}, $T$ is
 injective if and only if $\ker(T) = \{ \mathbf{0} \}$. Moreover by

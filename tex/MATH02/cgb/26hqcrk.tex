@@ -196,7 +196,7 @@ and $A \subset \Span(S)$, $\Span(S) = A$.
 Next, let's conclude our discussion on linear combination and span
 of a set of vectors by proving the following statements.
 
-\begin{theorem}{}{Four Lemmas on Span of a Set of Vectors}
+\begin{lemma}{}{Four Lemmas on Span of a Set of Vectors}
 For a vector space $V$ and its subsets $S, T \subset V$, consider the
 following statements.
 \begin{enumerate}[noitemsep]
@@ -214,7 +214,7 @@ $\lambda \in \mathbb{R}$, and $1 \leq j, k \leq n$ such that $\lambda
     &= \Span\{ v_1, \ldots, \lambda v_k, \ldots, v_n \}
 \end{align*}
 \end{enumerate}
-\end{theorem}
+\end{lemma}
 
 There's a lot to prove, but let's do them one by one starting with
 the first one.
@@ -324,11 +324,11 @@ solutions. Therefore, such a set of vectors must be linearly
 dependent. Continuing, below is a theorem that we can deduce from
 the definition.
 
-\begin{theorem}{}{Finite Set of Vectors and Linear Dependence}
+\begin{lemma}{}{Finite Set of Vectors and Linear Dependence}
 A set with a finite number of nonzero vectors is linearly dependent
 if and only if a vector in the ordering of the set can be represented
 as a linear combination of vectors preceding it.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 First and foremost, the first half of the theorem can be shown.
 Consider the set of vectors $\{ v_1, \ldots, v_{j-1}, v_j, \ldots,
@@ -368,7 +368,7 @@ $S = \{ v_1, \ldots, v_n \} \subset V$, then there exists a set
 $T \subset S$ such that $|T| = n - 1$ and $V = \Span(T)$.
 \end{corollary}
 \begin{proof}
-By Theorem \ref{theo:Finite Set of Vectors and Linear Dependence},
+By Lemma \ref{lem:Finite Set of Vectors and Linear Dependence},
 there exists element $v_j \in S$ such that $v_j$ is the linear
 combination of the previous elements as listed in $S$.
 
@@ -696,7 +696,7 @@ independent set that spans $V$. Therefore, it suffices to show that
 there exists a linearly independent set that spans $V$ that is also
 a subset of $S$.
 
-By Theorem \ref{theo:Finite Set of Vectors and Linear Dependence},
+By Lemma \ref{lem:Finite Set of Vectors and Linear Dependence},
 a subset of $S$ is linearly dependent if any only if a vector can be
 represented as the linear combination of the preceding vectors.
 Let $T$ be a subset of $S$ without the vectors that can be represented

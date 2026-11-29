@@ -160,20 +160,6 @@ parts:
           - { id: 26xgtkf, status: "===",
               title: "Practice Problems" }
 
-      - id: mql
-        title: "Solutions"
-        sections:
-          - { id: 26xgshz, status: "===",
-              title: "Solutions for Note 1" }
-          - { id: 26xgrfv, status: "===",
-              title: "Solutions for Note 2" }
-          - { id: 26yhtjb, status: "===",
-              title: "Solutions for Note 3" }
-          - { id: 26zjvkc, status: "===",
-              title: "Solutions for Note 4" }
-          - { id: 26bkwld, status: "===",
-              title: "Final Thoughts" }
-
 
   - id: MATH03
     title: "Multivariable Calculus"
@@ -322,6 +308,20 @@ parts:
   - id: MISC01
     title: "Appendix"
     notes:
+      - id: mql
+        title: "Solutions for Linear Algebra"
+        sections:
+          - { id: 26xgshz, status: "===",
+              title: "Solutions for Note 1" }
+          - { id: 26xgrfv, status: "===",
+              title: "Solutions for Note 2" }
+          - { id: 26yhtjb, status: "===",
+              title: "Solutions for Note 3" }
+          - { id: 26zjvkc, status: "===",
+              title: "Solutions for Note 4" }
+          - { id: 26bkwld, status: "===",
+              title: "Final Thoughts" }
+
       - id: rzm
         title: "Further Resources"
         sections:

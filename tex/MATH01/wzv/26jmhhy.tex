@@ -10,12 +10,12 @@ be a very nice problem, but could also be a very mean one.
 Before we look at what Cauchy FE is, let's discuss some very
 introductory topics from real analysis.
 
-\begin{theorem}
+\begin{lemma}
 {Density of Rational Numbers}
 {Density of Rational Numbers}
 For any real numbers $a$ and $b$, it is possible to choose
 a rational number $q$ such that $a < q < b$.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 Consider the interval $(na, nb)$ for some integer $n$. Choose a
 sufficiently large positive integer $n$ such that $nb - na > 1$.
@@ -30,16 +30,16 @@ it is important to consider and question the very seemingly obvious
 properties since conditions are very important for Cauchy FE.
 Continuing, we could try the same for irrational numbers.
 
-\begin{theorem}
+\begin{corollary}
 {Density of Irrational Numbers}
 {Density of Irrational Numbers}
 Given arbitrary real numbers $a$ and $b$, it is possible
 to choose a irrational number $q$ such that $a < q < b$.
-\end{theorem}
+\end{corollary}
 \begin{proof}
 First, consider the inequality $\frac{a}{\sqrt{2}} < r <
-\frac{b}{\sqrt{2}}$ for some rational number $r$ by Theorem
-\ref{theo:Density of Rational Numbers}. Multiplying
+\frac{b}{\sqrt{2}}$ for some rational number $r$ by Lemma
+\ref{lem:Density of Rational Numbers}. Multiplying
 $\sqrt{2}$, $a < \sqrt{2} r = q < b$ holds.
 \end{proof}
 
@@ -56,7 +56,7 @@ sequence of rational numbers and of irrational numbers.
 \begin{proof}
 Let $r_n$ be an increasing sequence of rational numbers
 defined as $x - \frac{1}{n} < r_n < x - \frac{1}{n+1}$ by
-Theorem \ref{theo:Density of Rational Numbers}. Therefore,
+Lemma \ref{lem:Density of Rational Numbers}. Therefore,
 \[
 x - \frac{1}{n}
 < r_n
@@ -150,7 +150,7 @@ conditions for now.
 First, let's consider the case when $f$ is increasing. Assume for
 the sake of contradiction that $f(x) \neq kx$. If $f(x) > kx$,
 then $x < \frac{f(x)}{k}$ and we can choose a rational $q$
-such that $x < q < \frac{f(x)}{k}$ by Theorem \ref{theo:Density of
+such that $x < q < \frac{f(x)}{k}$ by Lemma \ref{lem:Density of
 Rational Numbers}. Therefore, $f(x) \leq f(q) = kq$ since
 $q \in \mathbb{Q}$. Continuing, $\frac{f(x)}{k} \leq q <
 \frac{f(x)}{k}$ is obtained, which is a contradiction.

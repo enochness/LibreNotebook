@@ -75,9 +75,7 @@ following. Note that you might be familiar with $\sigma$ instead
 of $g$, but here let's use $g$ for activation function as
 $\sigma$ usually represents sigmoid.
 
-\begin{theorem}
-{Formula for a Neuron}
-{Formula for a Neuron}
+\begin{definition}{Formula for a Neuron}{Formula for a Neuron}
 For $z_i^{[l]}$ defined as the following, the activation of a neuron
 can be represented as the following.
 \begin{align*}
@@ -89,7 +87,7 @@ can be represented as the following.
             \sum_{j} w_{ij}^{[l]} a_j^{[l - 1]} + b_i^{[l]}
     \right)
 \end{align*}
-\end{theorem}
+\end{definition}
 
 One reason why linear algebra is so important in machine learning
 is because we could represent the entire layer with simple
@@ -128,17 +126,17 @@ layer.
 \]
 Similarly, we could write different notations for updates.
 
-\begin{theorem}
+\begin{definition}
 {Adjusting Parameters with Gradient Descent}
 {Adjusting Parameters with Gradient Descent}
-Let $l_i$, $b_i$, $J$, and $\eta$ represent weight, bias,
+Let $w_i$, $b_i$, $J$, and $\eta$ represent weight, bias,
 cost function, and learning rate respectively. The new weight and
 bias can be represented with the following formula.
 \begin{align*}
     w_2 &= w_1 - \eta \frac{\partial J}{\partial w_1} \\
     b_2 &= b_1 - \eta \frac{\partial J}{\partial b_1}
 \end{align*}
-\end{theorem}
+\end{definition}
 
 As you can see above, we normally use the cost function $J$ than
 the loss function $L$ as the cost function captures the entire loss
@@ -361,7 +359,7 @@ Consider the following equation.
 = \delta_i^{[l]}
 \]
 Now with that formulas and learning rate $\eta$, we can update
-the weights and biases as shown in Theorem \ref{theo:Adjusting
+the weights and biases as shown in Definition \ref{def:Adjusting
 Parameters with Gradient Descent}. There are more advanced concepts
 like Jacobian matrix for ease in representing, but this is pretty
 much it with backprop. Calculating the gradients and updating
