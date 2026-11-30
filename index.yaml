@@ -207,6 +207,8 @@ parts:
         sections:
           - { id: 26ksftm, status: "===",
               title: "Maximum and Minimum" }
+          - { id: 26tcrjg, status: "0.0",
+              title: "The Second Partials Test" }
 
 
   - id: CS01
