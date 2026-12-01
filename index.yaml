@@ -207,8 +207,10 @@ parts:
         sections:
           - { id: 26ksftm, status: "===",
               title: "Maximum and Minimum" }
-          - { id: 26tcrjg, status: "0.0",
+          - { id: 26tcrjg, status: "===",
               title: "The Second Partials Test" }
+          - { id: 26gphch, status: "0.0",
+              title: "Lagrange Multipliers" }
 
 
   - id: CS01
