@@ -212,6 +212,72 @@ excludes it. Compiling and running it, we get the expected result!
 \end{lstlisting}
 \end{outputbox}
 
+Another way of implementing a linked list is by inserting the elements
+at the beginning.
+
+\begin{cppbox}{26sbqhf-02}{26sbqhf-02}
+\begin{lstlisting}[style=cppstyle]
+struct Node {
+    int data;
+    Node* link;
+};
+
+Node* head; // Global Declaration
+void insertNode(int x) {
+    Node* temp = new Node;
+    temp->data = x;
+    temp->link = head;
+    head = temp;
+}
+
+void printList() {
+    Node* temp = head;
+    while (temp->link != nullptr) {
+        std::cout << temp->data << " ";
+        temp = temp->link;
+    }
+    std::cout << temp->data << "\n";
+}
+
+int main() {
+    int x;
+    std::cout << "Enter an integer (-1 to exit)\n";
+    std::cin >> x;
+
+    while (x != -1) {
+        insertNode(x);
+        std::cout << "Your List: ";
+        printList();
+        std::cout << "Enter an integer (-1 to exit)\n";
+        std::cin >> x;
+    }
+
+    return 0;
+}
+\end{lstlisting}
+\end{cppbox}
+
+As you can see in this code, we this time link our \verb|temp|
+variable to our \verb|head|. Meaning, the next element after the
+inserted element would be \verb|head|. Compiling and running shows
+that this indeed inserts the element as the very first element in
+the list!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+Enter an integer (-1 to exit)
+1
+Your List: 1
+Enter an integer (-1 to exit)
+2
+Your List: 2 1
+Enter an integer (-1 to exit)
+3
+Your List: 3 2 1
+Enter an integer (-1 to exit)
+-1
+\end{lstlisting}
+\end{outputbox}
 
 
 
