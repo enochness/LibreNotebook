@@ -49,6 +49,7 @@ a:hover {
 }
 
 
+/* 404 */
 body:has(.error-page) {
   height: 100vh;
 }
@@ -151,7 +152,7 @@ main:has(> .error-page) {
 }
 
 @media (max-width: 912px) {
-  .single-left, .single-right, .panel-toggle {
+  .single-left, .single-right, .zen-toggle {
     display: none;
   }
   .single {
@@ -165,6 +166,8 @@ main:has(> .error-page) {
   }
 }
 
+
+/* TOC */
 .toc {
   margin-top: 3rem;
 }
@@ -194,7 +197,6 @@ main:has(> .error-page) {
   margin: 0;
   font-size: 1.1rem;
 }
-
 
 .accordion {
   cursor: pointer;
@@ -252,11 +254,12 @@ main:has(> .error-page) {
 }
 
 
-
-.panel-toggle {
+/* Zen Mode */
+.zen-toggle {
   position: fixed;
-  top: 0.5rem;
   z-index: 2;
+  top: 0.5rem;
+  right: 0.5rem;
   padding: 0.5rem;
   border: none;
   background: none;
@@ -264,29 +267,31 @@ main:has(> .error-page) {
   font: inherit;
   cursor: pointer;
 }
-.panel-toggle:hover {
-  text-decoration: underline;
-}
-#toggle-left {
-  left: 0.5rem;
-}
-#toggle-right {
-  right: 0.5rem;
-}
-.panel-toggle .panel-hidden,
-.hide-left #toggle-left .panel-shown,
-.hide-right #toggle-right .panel-shown {
+.zen-on, .zen .zen-off {
   display: none;
 }
-.hide-left #toggle-left .panel-hidden,
-.hide-right #toggle-right .panel-hidden {
-  display: inline;
+.zen .zen-on, .zen-off {
+  display: inline-block;
+  font-size: 1.5rem;
+  color: black;
+}
+.zen-on:hover, .zen-off:hover {
+  opacity: 0.3;
 }
 @media (min-width: 912px) {
-  .hide-left .single-left,
-  .hide-left #index-toc,
-  .hide-right .single-right {
+  .zen .single-right {
     display: none;
+  }
+  .zen .single-left,
+  .zen #index-toc {
+    display: block;
+    left: -310px;
+    background-color: inherit;
+    transition: left 0.3s;
+  }
+  .zen .single-left:hover,
+  .zen #index-toc:hover {
+    left: 0;
   }
 }
 

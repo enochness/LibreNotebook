@@ -30,13 +30,12 @@ if (current && current.closest(".panel")) {
   openPanel(current.closest(".panel").previousElementSibling);
 }
 
-document.querySelectorAll(".panel-toggle").forEach(function (btn) {
+document.querySelectorAll(".zen-toggle").forEach(function (btn) {
   btn.addEventListener("click", function () {
-    var name = "hide-" + btn.dataset.side;
-    var hidden = document.documentElement.classList.toggle(name);
+    var hidden = document.documentElement.classList.toggle("zen");
     try {
-      if (hidden) localStorage.setItem(name, "1");
-      else localStorage.removeItem(name);
+      if (hidden) localStorage.setItem("zen", "1");
+      else localStorage.removeItem("zen");
     } catch (e) {}
   });
 });

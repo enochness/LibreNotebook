@@ -23,7 +23,25 @@
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['\\[', '\\]'], ['$$', '$$']],
-        packages: {'[+]': ['mathtools']}
+        packages: {'[+]': ['mathtools']},
+        macros: {
+          Span: '\\operatorname{span}',
+          Row: '\\operatorname{row}',
+          Col: '\\operatorname{col}',
+          Rank: '\\operatorname{r}',
+          Null: '\\operatorname{null}',
+          Tr: '\\operatorname{tr}',
+          proj: '\\operatorname{proj}',
+          ord: '\\operatorname{ord}',
+          dom: '\\operatorname{dom}',
+          ran: '\\operatorname{ran}'
+        },
+        environments: {
+          NiceArray:  ['\\begin{array}{#1}', '\\end{array}', 1],
+          bNiceArray: ['\\left[\\begin{array}{#1}', '\\end{array}\\right]', 1],
+          NiceMatrix:  ['\\begin{matrix}', '\\end{matrix}', 1, ''],
+          bNiceMatrix: ['\\begin{bmatrix}', '\\end{bmatrix}', 1, ''],
+        }
       },
       svg: { fontCache: 'global' }
     };
