@@ -78,6 +78,13 @@
     urlcolor=blue,
     pdfpagemode=FullScreen,
 }
+\ifdefined\HCode\else
+    \hypersetup{urlcolor=black}
+    \def\shortlink#1://#2\relax{#2}
+    \renewcommand{\href}[2]{#2\footnote{%
+        \raggedright\expandafter\url\expandafter{\shortlink#1\relax}%
+    }}
+\fi
 \usepackage{bookmark}
 \usepackage{graphicx}
 \graphicspath{{assets/img/}}

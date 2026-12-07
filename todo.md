@@ -2,7 +2,6 @@
 
 ## LaTeX
 * Figure out mdframed + tcolorbox with lstlisting break CS02
-* Figure out links for paperback
 
 ## MATH01 
 * Fermat point
@@ -70,8 +69,6 @@
   * Policy based data structures
   * Graph Data Structures
   * Tree Data Structures
-  * Advanced Data Structures
-  * Complex Data Structures
 * Repetition, Consition, Functions, Bit manipulation
 * Algorithms
   * Greedy

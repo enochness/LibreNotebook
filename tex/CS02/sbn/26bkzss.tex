@@ -154,22 +154,16 @@ simple for loop. Consider the following program.
 
 \begin{cppboxSolution}{26bkzss-03}{26bkzss-03}
 \begin{lstlisting}[style=cppstyle]
-#include <iostream>
+int n;
+int sum = 0;
 
-int main() {
-    int n;
-    int sum = 0;
+std::cout << "Enter n: ";
+std::cin >> n;
 
-    std::cout << "Enter n: ";
-    std::cin >> n;
-
-    for (int i = 1; i <= n; i++) {
-        sum += i;
-    }
-    std::cout << "Sum: " << sum << "\n";
-
-    return 0;
+for (int i = 1; i <= n; i++) {
+    sum += i;
 }
+std::cout << "Sum: " << sum << "\n";
 \end{lstlisting}
 \end{cppboxSolution}
 
