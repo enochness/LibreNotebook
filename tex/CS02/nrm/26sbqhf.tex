@@ -279,6 +279,146 @@ Enter an integer (-1 to exit)
 \end{lstlisting}
 \end{outputbox}
 
+Now that we can build a linked list, let's take a look at how we can
+insert and delete nodes at $n^\text{th}$ position. First, this is the
+overall structure of the code.
+
+\begin{cppbox}{26sbqhf-03}{26sbqhf-03}
+\begin{lstlisting}[style=cppstyle]
+struct Node {
+    int data;
+    Node* link;
+};
+Node* head = nullptr;
+
+struct Node* insertNode(int data, int pos);
+struct Node* deleteNode(int data, int pos);
+void print(Node* head);
+
+
+int main();
+\end{lstlisting}
+\end{cppbox}
+
+We will create three functions that will insert, delete, or print
+elements in the linked list. First, let's take a look at the insert
+function.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+struct Node* insertNode(int data, int pos) {
+    Node* temp = new Node();
+    temp->data = data;
+    temp->link = NULL;
+
+    if (pos == 0) {
+        temp->link = head;
+        head = temp;
+        return head;
+    }
+
+    Node* temp2 = head;
+    for (int i = 0; i < pos-1; i++) {
+        temp2 = temp2->link;
+    }
+    temp->link = temp2->link;
+    temp2->link = temp;
+
+    return head;
+}
+\end{lstlisting}
+\end{basicbox}
+
+In this function, we create two temp variables \verb|temp| and
+\verb|temp2|. The pointer variable \verb|temp| is the one that
+we will be inserting and \verb|temp2| is the one that will travel
+the list to help insert \verb|temp|. If \verb|pos = 0|, I think it
+is quite straight forward. For \verb|pos != 0|, we will let
+\verb|temp2| travel the list so it points to the $n^\text{th}$ node.
+Then, with that we will use \verb|temp2| to make \verb|temp| point to
+the $n^\text{th}$ node as well. Then, we will break the link between
+the $n-1^\text{th}$ element and $n^\text{th}$ node and reconnect
+the $n-1^\text{th}$ element with \verb|temp|, which is the new
+$n^\text{th}$ node. Pretty simple! Deleting an element is simple,
+but with extra memory management because we are using C++.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+struct Node* deleteNode(int pos) {
+    Node* temp = head;
+
+    if (pos == 0) {
+        head = temp->link;
+        delete temp; // free(temp)
+        return head;
+    }
+
+    for (int i = 0; i < pos-1; i++) {
+        temp = temp->link;
+    }
+    Node* temp2 = temp->link;
+    temp->link = temp2->link;
+    delete temp2;
+
+    return head;
+}
+\end{lstlisting}
+\end{basicbox}
+
+Here, we create two temp variables as well. If the element that we
+want to delete is \verb|head|, I think it is pretty straightforward.
+But for other nodes, what we will do is we will travel so that
+\verb|temp| points to the $n^\text{th}$ variable that we want to
+delete. Then, \verb|temp2| will be the $n^\text{th}$ variable.
+In this snippet, we used \verb|pos| for $n^\text{th}$ position.
+Then, we break the link by linking the $n-1^\text{th}$ node with the
+$n+1^\text{th}$ node. Finally, we will delete $n^\text{th}$ node to
+release memory. Lastly, let's take a look at the print function.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+void print(Node* head) {
+    Node* temp = head;
+    while (temp->link != nullptr) {
+        std::cout << temp->data << " ";
+        temp = temp->link;
+    }
+    std::cout << temp->data << "\n";
+};
+\end{lstlisting}
+\end{basicbox}
+
+This one is same as usual. We will go through the list until we find
+the last element and print whatever we have in between and the last
+node. Compiling and running the entire program, we can see that it
+works!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+1 for insertNode, 2 for delete, 3 for exit: 1
+Enter data and position: 2 0
+2
+1 for insertNode, 2 for delete, 3 for exit: 1
+Enter data and position: 1 0
+1 2
+1 for insertNode, 2 for delete, 3 for exit: 1
+Enter data and position: 4 2
+1 2 4
+1 for insertNode, 2 for delete, 3 for exit: 1
+Enter data and position: 3 2
+1 2 3 4
+1 for insertNode, 2 for delete, 3 for exit: 2
+Enter position: 2
+1 2 4
+1 for insertNode, 2 for delete, 3 for exit: 3
+\end{lstlisting}
+\end{outputbox}
+
+Now that we discussed the basics of linked lists and how to implement
+them in C++, let's discuss two more topics about linked lists before
+we wrap up this section.
+
+\subsection{Reversing and Doubly Linked Lists}
 
 
 
