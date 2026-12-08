@@ -258,25 +258,41 @@ main:has(> .error-page) {
 .zen-toggle {
   position: fixed;
   z-index: 2;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: 0.5rem;
   border: none;
+  top: 0;
+  right: 0;
   background: none;
-  color: blue;
   font: inherit;
   cursor: pointer;
+  padding: 0;
 }
 .zen-on, .zen .zen-off {
   display: none;
 }
-.zen .zen-on, .zen-off {
+.zen-off {
   display: inline-block;
   font-size: 1.5rem;
+  background-color: black;
+  color: white;
+  width: calc(var(--toc-width) - 2px);
+  padding-top: calc(0.3rem + 2px);
+  padding-bottom: 0.3rem;
+  border-left: 2px solid black;
+  border-bottom: 2px solid black;
+  transition: 0.3s;
+}
+.zen .zen-on {
+  display: inline-block;
+  font-size: 1.5rem;
+  padding: 0.5rem;
   color: black;
 }
-.zen-on:hover, .zen-off:hover {
+.zen-on:hover {
   opacity: 0.3;
+}
+.zen-off:hover {
+  background-color: white;
+  color: black;
 }
 @media (min-width: 912px) {
   .zen .single-right {
