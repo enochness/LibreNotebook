@@ -293,7 +293,7 @@ parts:
       - id: nrm
         title: "Data Structures"
         sections:
-          - { id: 26sbqhf, status: "0.0",
+          - { id: 26sbqhf, status: "===",
               title: "Lists and Linked Lists" }
 
 

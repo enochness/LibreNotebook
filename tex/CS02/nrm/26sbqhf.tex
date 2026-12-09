@@ -420,7 +420,167 @@ we wrap up this section.
 
 \subsection{Reversing and Doubly Linked Lists}
 
+So far, we discuss about how to build a singly linked list and perform
+basic operations on them. Now like any other lists, I think one
+question worth asking is how do we reverse them? Reversing the list
+here doesn't mean merely changing the order of the data in each node,
+but the links itself.
 
+There are two popular ways of doing this. One way is to literally
+break the existing link and connecting it with the previous node.
+Here is an example.
+
+\begin{cppbox}{26sbqhf-04}{26sbqhf-04}
+\begin{lstlisting}[style=cppstyle]
+struct Node* reverseLink(Node* head) {
+    Node* prev = nullptr;
+    Node* curr = head;
+    Node* next;
+
+    while (curr != nullptr) {
+        next = curr->link;
+        curr->link = prev;
+        prev = curr;
+        curr = next;
+    }
+    head = prev;
+
+    return head;
+}
+\end{lstlisting}
+\end{cppbox}
+
+In this snippet, we first declared three ointers \verb|prev|,
+\verb|curr|, and \verb|next|. Then, we will define \verb|next|,
+break the previous link and assign it to a new node, then move
+\verb|prev| and \verb|curr| nodes so that we can do the same for the
+next set of nodes. We initially set \verb|pull| as \verb|nullptr|
+because after reversing, the head will be the last node. Also,
+because the last \verb|prev| is the first element, we redefine
+\verb|head|. This implementation was fairly simple. Another way we
+can reverse a link is by recursion. Here is what I mean by using
+the recursion tree.
+
+\begin{cppbox}{26sbqhf-05}{26sbqhf-05}
+\begin{lstlisting}[style=cppstyle]
+void reverseLink(Node* temp) {
+    if (temp->link == nullptr) {
+        head = temp;
+        return;
+    }
+    reverseLink(temp->link);
+    temp->link->link = temp;
+    temp->link = nullptr;
+}
+\end{lstlisting}
+\end{cppbox}
+
+This is how we reverse a singly linked list with recursion tree.
+This can be a bit confusing at first, so let's break it down to see
+what is happening. First, we will not execute anything and just
+travel through the list until we reach the last node. Then,
+we will set it as \verb|head|, which is the global variable for the
+sake of simplicity. Then, we set the link of the link of \verb|temp|
+to itself, switching the direction of the pointer. Then, we set the
+link of \verb|temp| as \verb|nullptr|. Through recursive tree,
+we can see that this will execute until it reaches the first node and
+reverse the entire link!
+
+This is it for reversing the singly linked list. Pretty simple!
+Now the reason why this is called a singly linked list is because this
+literally contains a single link. Some linked lists however,
+are connected with two links. Such lists are known as \textbf{doubly
+linked lists}. An example node can how the following form.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+struct Node {
+    int data;
+    Node* prev;
+    Node* next;
+};
+\end{lstlisting}
+\end{basicbox}
+
+We can see that now this requires $\frac{3}{2}$ of the previous memory
+because we need to store one more pointer variable in each node.
+With the extra cost of memory, doubly linked lists will make our lives
+easier when we have to look up backwards through the list. But,
+with great power comes great responsibility. Here is an example of
+implementing a doubly linked list and inserting nodes at the head
+and printing them.
+
+\begin{cppbox}{26sbqhf-06}{26sbqhf-06}
+\begin{lstlisting}[style=cppstyle]
+void insertHead(int x) {
+    Node* temp = new Node;
+    temp->data = x;
+    temp->prev = nullptr;
+    temp->next = nullptr;
+
+    if (head == nullptr) {
+        head = temp;
+        return;
+    }
+
+    temp->prev = nullptr;
+    temp->next = head;
+    head->prev = temp;
+    head = temp;
+}
+\end{lstlisting}
+\end{cppbox}
+
+To print the list, we can use the same method as before. But for
+reverse printing, we will travel to the end and use \verb|prev| to
+print the reverse link using the same method.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+void reversePrintList(Node* head) {
+    Node* temp = head;
+    while (temp->next != nullptr) {
+        temp = temp->next;
+    }
+    while (temp != nullptr) {
+        std::cout << temp->data << " ";
+        temp = temp->prev;
+    }
+    std::cout << "\n";
+}
+\end{lstlisting}
+\end{basicbox}
+
+Running it, we get the expected results.
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+Enter head (-1 to exit): 4
+List: 4
+Reverse List: 4
+
+Enter head (-1 to exit): 3
+List: 3 4
+Reverse List: 4 3
+
+Enter head (-1 to exit): 2
+List: 2 3 4
+Reverse List: 4 3 2
+
+Enter head (-1 to exit): 1
+List: 1 2 3 4
+Reverse List: 4 3 2 1
+
+Enter head (-1 to exit): 0
+List: 0 1 2 3 4
+Reverse List: 4 3 2 1 0
+
+Enter head (-1 to exit): -1
+\end{lstlisting}
+\end{outputbox}
+
+This is it for this section! In the next section, we are going to
+discuss another very fundamental data structure Stack.
 
 \end{document}
 
