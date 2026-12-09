@@ -1,4 +1,4 @@
-# To Do List
+# To Do
 
 ## LaTeX
 * Figure out mdframed + tcolorbox with lstlisting break CS02
@@ -57,7 +57,6 @@
   * Hash Tables, Sets, Maps
   * Hashing
   * Two-pointer
-  * Stack
   * Queue
   * Deque
   * Binary Tree

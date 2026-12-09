@@ -1,0 +1,159 @@
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Stack}
+
+The next data structure that we are going to discuss is Stacks.
+I like the name stack because this ADT is literally a stack of data.
+Think about the Tower of Hanoi. We can push the disks and pop them.
+But we can never pull the disk out from the middle.
+
+\begin{important}
+Due to the order in which stack handles its element, it is known as
+a last-in, first-out, or \textbf{LIFO}, data structure.
+\end{important}
+
+Stack's operations are limited to its element at the end, and it is
+often called as the \textbf{top}. Also given its restrictions,
+the operations that we can perform are \verb|push|, \verb|pop|,
+\verb|top|, and \verb|isEmpty| in generally, which I think are
+pretty self-evident from their names. But one benefit of stack is
+that those operations are always constant time! Stacks can be
+useful for recursion and checking if we have balanced parentheses.
+
+Now that we discussed what is a stack is as an ADT, let's implement it
+using arrays. First, we are going to declare the following.
+
+\begin{cppbox}[rlink=CS02/nrm/26psnnf-01.cpp]{26psnnf-01}{26psnnf-01}
+\begin{lstlisting}[style=cppstyle]
+int arr[50];
+int top = -1;
+void push(int x);
+void pop();
+int topStack();
+void isEmpty();
+void printStack();
+\end{lstlisting}
+\end{cppbox}
+
+Before we get more into it, I want to mention that this isn't the most
+efficient way of using stack. Also, because of the way array is
+defined, we will get \textit{stack overflow} if we insert more than
+50 integers. Then, we would need to create a larger array, copy them,
+which costs linear time. Lastly, the top of an empty stack will be
+represented as $-1$ by convention. Now here are the functions.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+void push(int x) {
+    if (top == 49) {
+        std::cout << "Error: Stack Overflow\n";
+        return;
+    }
+
+    top++;
+    arr[top] = x;
+}
+
+void pop() {
+    if (top == -1) {
+        std::cout << "Warning: Empty Stack\n";
+        return;
+    }
+
+    top--;
+}
+\end{lstlisting}
+\end{basicbox}
+
+You can check out the rest of the code on GitHub, but this is pretty
+much it! With this, we can use them like the following in the main
+function.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+isEmpty();
+push(0); printStack();
+push(1); printStack();
+push(2); printStack();
+push(3); printStack();
+pop();   printStack();
+push(4); printStack();
+std::cout << "Top: " << topStack() << "\n";
+isEmpty();
+\end{lstlisting}
+\end{basicbox}
+
+Compiling and running it gives expected outcome!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+The stack is empty
+0
+0 1
+0 1 2
+0 1 2 3
+0 1 2
+0 1 2 4
+Top: 4
+The stack is not empty
+\end{lstlisting}
+\end{outputbox}
+
+Another way of implementing a stack is with linked lists. Just as we
+discussed previously, linked lists can help prevent stack overflow,
+but it uses more memory than an array.
+
+So for linked lists, we could insert the node at the beginning or
+at the end. If we decide to insert at the end, we can see that
+the time complexity would be linear. But stack has constant time!
+On the other hand, if we insert at the beginning, we always get
+constant time. So if we implement stacks using linked list,
+we will be doing the operations at the beginning of the list.
+Now let's code that up!
+
+\begin{cppbox}[rlink=CS02/nrm/26psnnf-02.cpp]{26psnnf-02}{26psnnf-02}
+\begin{lstlisting}[style=cppstyle]
+void push(int x) {
+    Node* temp = new Node;
+    temp->data = x;
+    temp->link = top;
+    top = temp;
+}
+
+void pop() {
+    if (top == nullptr) {
+        return;
+    }
+
+    Node* temp = top;
+    top = top->link;
+    delete temp;
+}
+\end{lstlisting}
+\end{cppbox}
+
+Everything pretty much stays the same except that we have to free
+memory for unused nodes. Compiling and running, we get the expected
+result!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+The stack is empty
+0
+1 0
+2 1 0
+3 2 1 0
+2 1 0
+4 2 1 0
+Top: 4
+The stack is not empty
+\end{lstlisting}
+\end{outputbox}
+
+
+
+\end{document}
+
+
