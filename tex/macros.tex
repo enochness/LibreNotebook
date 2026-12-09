@@ -245,6 +245,25 @@
 \newenvironment{basicboxSolution}
 {\begin{basicboxstyleSolution}{}{}}{\end{basicboxstyleSolution}}
 
+\tcbset{
+    rlink/.style={
+        before={
+            \par
+            \if\relax\detokenize{#1}\relax
+            \else
+                \begingroup
+                \setlength{\parskip}{0pt}
+                \vspace{2pt}
+                \noindent
+                \footnotesize
+                (The full code is available
+                \href{https://github.com/enochness/LibreNotebook/blob/main/assets/src/#1}{here}.)
+                \endgroup
+            \fi
+        }
+    },
+    rlink/.default={}
+}
 \newtcbtheorem[
     auto counter,
     number within=section,
@@ -257,10 +276,12 @@
     boxrule=0pt,
     sharp corners
 }{cpp}
-\newenvironment{cppbox}
-{\begin{cppboxstyle}}{\end{cppboxstyle}}
-\newenvironment{cbox}
-{\begin{cppboxstyle}}{\end{cppboxstyle}}
+\newenvironment{cppbox}[3][]
+    {\begin{cppboxstyle}[#1]{#2}{#3}}
+    {\end{cppboxstyle}}
+\newenvironment{cbox}[3][]
+    {\begin{cppboxstyle}[#1]{#2}{#3}}
+    {\end{cppboxstyle}}
 
 \newtcbtheorem[
     auto counter,

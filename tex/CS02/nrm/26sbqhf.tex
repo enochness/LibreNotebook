@@ -147,7 +147,7 @@ need and we have more flexibility because we are not requesting for
 a large block. Now let's see how we can implement a linked list with
 C++.
 
-\begin{cppbox}{26sbqhf-01}{26sbqhf-01}
+\begin{cppbox}[rlink=CS02/nrm/26sbqhf-01.cpp]{26sbqhf-01}{26sbqhf-01}
 \begin{lstlisting}[style=cppstyle]
 #include <iostream>
 
@@ -215,7 +215,7 @@ excludes it. Compiling and running it, we get the expected result!
 Another way of implementing a linked list is by inserting the elements
 at the beginning.
 
-\begin{cppbox}{26sbqhf-02}{26sbqhf-02}
+\begin{cppbox}[rlink=CS02/nrm/26sbqhf-02.cpp]{26sbqhf-02}{26sbqhf-02}
 \begin{lstlisting}[style=cppstyle]
 struct Node {
     int data;
@@ -283,7 +283,7 @@ Now that we can build a linked list, let's take a look at how we can
 insert and delete nodes at $n^\text{th}$ position. First, this is the
 overall structure of the code.
 
-\begin{cppbox}{26sbqhf-03}{26sbqhf-03}
+\begin{cppbox}[rlink=CS02/nrm/26sbqhf-03.cpp]{26sbqhf-03}{26sbqhf-03}
 \begin{lstlisting}[style=cppstyle]
 struct Node {
     int data;
@@ -430,7 +430,7 @@ There are two popular ways of doing this. One way is to literally
 break the existing link and connecting it with the previous node.
 Here is an example.
 
-\begin{cppbox}{26sbqhf-04}{26sbqhf-04}
+\begin{cppbox}[rlink=CS02/nrm/26sbqhf-04.cpp]{26sbqhf-04}{26sbqhf-04}
 \begin{lstlisting}[style=cppstyle]
 struct Node* reverseLink(Node* head) {
     Node* prev = nullptr;
@@ -461,7 +461,7 @@ because the last \verb|prev| is the first element, we redefine
 can reverse a link is by recursion. Here is what I mean by using
 the recursion tree.
 
-\begin{cppbox}{26sbqhf-05}{26sbqhf-05}
+\begin{cppbox}[rlink=CS02/nrm/26sbqhf-05.cpp]{26sbqhf-05}{26sbqhf-05}
 \begin{lstlisting}[style=cppstyle]
 void reverseLink(Node* temp) {
     if (temp->link == nullptr) {
@@ -510,7 +510,7 @@ with great power comes great responsibility. Here is an example of
 implementing a doubly linked list and inserting nodes at the head
 and printing them.
 
-\begin{cppbox}{26sbqhf-06}{26sbqhf-06}
+\begin{cppbox}[rlink=CS02/nrm/26sbqhf-06.cpp]{26sbqhf-06}{26sbqhf-06}
 \begin{lstlisting}[style=cppstyle]
 void insertHead(int x) {
     Node* temp = new Node;

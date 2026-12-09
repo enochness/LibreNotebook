@@ -38,7 +38,7 @@ memory for the value. Here is an example.
 Pointer is just a variable that stores that memory address of an
 object. Here is the snippet that declares and prints pointer values.
 
-\begin{cbox}{26sbpfz-01}{26sbpfz-01}
+\begin{cbox}[rlink=CS03/sbm/26sbpfz-01.c]{26sbpfz-01}{26sbpfz-01}
 \begin{lstlisting}[style=cstyle]
 #include <stdio.h>
 
@@ -84,7 +84,7 @@ ourselves in the foot. But before getting to much into that,
 let's take a look at how we can \textbf{dereferece} a pointer to
 change the value that it is pointing at.
 
-\begin{cbox}{26sbpfz-02}{26sbpfz-02}
+\begin{cbox}[rlink=CS03/sbm/26sbpfz-02.c]{26sbpfz-02}{26sbpfz-02}
 \begin{lstlisting}[style=cstyle]
 #include <stdio.h>
 
@@ -122,7 +122,7 @@ a null character that terminates the string. For that reason,
 when we use pointer with a string, it will work index by index.
 Here is what I mean.
 
-\begin{cbox}{26sbpfz-03}{26sbpfz-03}
+\begin{cbox}[rlink=CS03/sbm/26sbpfz-03.c]{26sbpfz-03}{26sbpfz-03}
 \begin{lstlisting}[style=cstyle]
 #include <stdio.h>
 
@@ -163,7 +163,7 @@ needed, the program will not only degrade performance but also could
 crash due to \textbf{memory leaks}. To avoid it, we need to free
 memory after allocating it. Here is an example.
 
-\begin{cbox}{26sbpfz-04}{26sbpfz-04}
+\begin{cbox}[rlink=CS03/sbm/26sbpfz-04.c]{26sbpfz-04}{26sbpfz-04}
 \begin{lstlisting}[style=cstyle]
 #include <stdio.h>
 #include <stdlib.h>
@@ -196,7 +196,7 @@ degradation of the program. Continuing from the strings, you may have
 seen lots of arrows in C programs. Those are actually pointers as
 well! Here is an example of using pointers with structs.
 
-\begin{cbox}{26sbpfz-05}{26sbpfz-05}
+\begin{cbox}[rlink=CS03/sbm/26sbpfz-05.c]{26sbpfz-05}{26sbpfz-05}
 \begin{lstlisting}[style=cstyle]
 #include <stdio.h>
 
@@ -230,7 +230,7 @@ New Array: [4, 5, 6]
 Finally before wrapping up this section, we can also now write and
 modify files with C using pointers!
 
-\begin{cbox}{26sbpfz-06}{26sbpfz-06}
+\begin{cbox}[rlink=CS03/sbm/26sbpfz-06.c]{26sbpfz-06}{26sbpfz-06}
 \begin{lstlisting}[style=cstyle]
 #include <stdio.h>
 
