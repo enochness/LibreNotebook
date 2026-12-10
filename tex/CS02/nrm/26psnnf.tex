@@ -152,6 +152,177 @@ The stack is not empty
 \end{lstlisting}
 \end{outputbox}
 
+Now that we can implement stack, let's take an example of its
+application.
+
+\begin{problem}{}{}
+Using stack, reverse a string.
+\end{problem}
+\begin{solution}
+To solve this, I think it is fairly simple given the restrictions of
+stacks. We can technically declare our own class, but for the sake
+of simplicity, let's use \verb|stack| from STL.
+
+\begin{cppboxSolution}{26psnnf-03}{26psnnf-03}
+\begin{lstlisting}[style=cppstyle]
+void reverseString(std::string* str) {
+    std::stack<char> S;
+    for (int i = 0; i < (*str).length(); i++) {
+        S.push((*str)[i]);
+    }
+    for (int i = 0; i < (*str).length(); i++) {
+        (*str)[i] = S.top();
+        S.pop();
+    }
+}
+\end{lstlisting}
+\end{cppboxSolution}
+
+First, we will create a stack that receives each character from the
+input string. Then, we will replace each character in the string with
+the \verb|top| of the stack. Compiling and running, the program works!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+Enter a string: LibreNotebook
+Reversed string: koobetoNerbiL
+\end{lstlisting}
+\end{outputbox}
+\end{solution}
+
+This solution has linear time and space complexity. Although this is
+not the ideal solution for this problem, this is how we can use stack.
+Here is another very famous problem that uses stack.
+
+\begin{problem}{}{}
+Given a string of parenthesis, curly brackets, and square brackets,
+determine whether the string is balanced under standard mathematics.
+\end{problem}
+\begin{solution}
+The solution for this problem is rather simple. What we are going
+to do is first skim through the opening parenthesis and brackets.
+If we have a closing bracket, we can check whether it follows
+mathematical convention or not. If it doesn't, then the string is
+invalid under given condition. If it is, then we can simply pop the
+matching opening parenthesis or brackets. We can continue this until
+we reach the end, and if we don't have anything left, then the string
+is valid. Now let's code this up!
+
+\begin{cppboxSolution}{26psnnf-04}{26psnnf-04}
+\begin{lstlisting}[style=cppstyle]
+for (int i = 0; i < str.length(); i++) {
+    if (str[i] == '(' || str[i] == '{' || str[i] == '[') {
+        S.push(str[i]);
+    } else {
+        if (str[i] == ')') {
+            if (!S.empty() && S.top() == '(') {
+                S.pop();
+                continue;
+            } else {
+                cout << "Invalid string\n";
+                return 0;
+            }
+        }
+
+        // Same for '}' and ']'
+    }
+}
+\end{lstlisting}
+\end{cppboxSolution}
+
+Running it, we can see that our code works!
+
+\begin{outputboxSolution}
+\begin{lstlisting}[style=basic]
+$ ./program
+Enter your string: ))
+Invalid string
+
+$ ./program
+Enter your string: {{{{(([([[]])]))}}}}()[[(){{()}}]]
+Your string is valid!
+\end{lstlisting}
+\end{outputboxSolution}
+\end{solution}
+
+Before we wrap up this section, let's take a look at one more
+application of stack. I don't think this topic is specially related
+to competitive programming, but whatever. It's fun to learn.
+
+\subsection{Infix, Prefix, and Postfix}
+
+As always, let's get started with definitions.
+
+\begin{definition}{}{}
+The object in which a certain operation is performed on is known as
+\textbf{operand}.
+\end{definition}
+
+For example, if we have $+$ \textbf{operator} in $2 + 3$, $2$ and $3$
+are operands. Infix, postfix, and prefix are all different ways of
+writing such expressions. Starting with infix, it is the form that
+most of us already know! Infix is a notation where we have operator
+in between operands as shown below.
+\[
+A \text{ <operator> } B
+\]
+For the sake of simplicity, let's only discuss with binary operations.
+
+\begin{important}
+In infix notation, if two operation have the same \textbf{precedence},
+then we determine the order of operation with \textbf{associativity}.
+\end{important}
+
+Now with prefix and postfix, they are also notations for writing
+expressions. Prefix as name suggests have operator before the
+operands and postfix has operator after the operands. Here are some
+examples.
+
+\begin{center}
+\begin{tabular}{c|c|c}
+    Infix & Prefix & Postfix \\
+    \hline
+    \verb|a+b| & \verb|+ab| & \verb|ab+| \\
+    \verb|a+b*c| & \verb|+a*bc| & \verb|abc*+|
+\end{tabular}
+\end{center}
+
+For the second row, let's try converting them by hand.
+
+\begin{center}
+\begin{tabular}{cccccccc}
+    Prefix & \verb|a+b*c| & $\to$ & \verb|a+(*bc)| & $\to$
+           & \verb|+a(*bc)| & $\to$ & \verb|+a*bc| \\
+    \hline
+    Postfix & \verb|a+b*c| & $\to$ & \verb|a+(bc*)| & $\to$
+            & \verb|a(bc*)+| & $\to$ & \verb|abc*+|
+\end{tabular}
+\end{center}
+
+As you can notice from the notations, prefix and postfix determines
+precedence through the position of operands and operators. Therefore,
+we don't have ambiguity unlike infix. In other words, we can save
+memory by not having parenthesis and brackets as our input. So infix
+is good because it is more human-friendly, but for machines,
+prefix and postfix are better choices. Let's take a look at another
+example on writing an infix expression to a postfix expression.
+
+\begin{center}
+\begin{tabular}{cl}
+          & \verb|{(a + b) * c - d} * e + f| \\
+    $\to$ & \verb|{(ab+) * c - d} * e + f| \\
+    $\to$ & \verb|{(ab+)c* - d} * e + f| \\
+    $\to$ & \verb|{(ab+c*) - d} * e + f| \\
+    $\to$ & \verb|{ab+c*d-} * e + f| \\
+    $\to$ & \verb|(ab+c*d-e*) + f| \\
+    $\to$ & \verb|ab+c*d-e*f+|
+\end{tabular}
+\end{center}
+
+Now we can convert the notations by hand. But we want to write that
+algorithm into code to make our lives easier, and one way to implement
+it is by using stack.
+
 
 
 \end{document}
