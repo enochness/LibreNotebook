@@ -323,7 +323,65 @@ Now we can convert the notations by hand. But we want to write that
 algorithm into code to make our lives easier, and one way to implement
 it is by using stack.
 
+\begin{cppbox}[rlink=CS02/nrm/26psnnf-05.cpp]{26psnnf-05}{26psnnf-05}
+\begin{lstlisting}[style=cppstyle]
+} else {
+    if ((*str)[n] == '+' || (*str)[n] == '-') {
+        if (!(*S).empty() &&
+            (*S).top() != '(' && (*S).top() != '{' &&
+            (*S).top() != '[' && (*S).top() != '*') {
+            (*res).push_back((*S).top());
+            (*S).pop();
+            (*S).push((*str)[n]);
+        } else if (!(*S).empty() && (*S).top() == '*') {
+            while (!(*S).empty() &&
+                   (*S).top() != '(' &&
+                   (*S).top() != '{' &&
+                   (*S).top() != '[') {
+                (*res).push_back((*S).top());
+                (*S).pop();
+            }
+            (*S).push((*str)[n]);
+        } else {
+            (*S).push((*str)[n]);
+        }
+    } else if ((*str)[n] == '*') {
+        if (!(*S).empty() && (*S).top() != '*') {
+            (*S).push((*str)[n]);
+        } else if (!(*S).empty() && (*S).top() == '*') {
+            (*res).push_back((*S).top());
+            (*S).pop();
+            (*S).push((*str)[n]);
+        } else {
+            (*S).push((*str)[n]);
+        }
+    } else {
+        (*res).push_back((*str)[n]);
+    }
+}
+\end{lstlisting}
+\end{cppbox}
 
+So my solution to this problem is quite verbose and you can check the
+full code through the link! But briefly explaining the logic,
+the algorithm assumes many things. If assumes that the user input
+will be free of errors and have operations \verb|+, -, *|.
+It follows the convention of associativity for those three operations.
+For the ones involving parenthesis and brackets, you can think of it
+as running a subshell for that. I don't know. I am not too proud of
+the code I wrote because I think there is a more syntactically simple
+way of writing it, but at least the time complexity is linear and
+it works as intended.
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+Enter infix: {(a + b) * c - d} * e + f
+ab+c*d-e*f+
+\end{lstlisting}
+\end{outputbox}
+
+This is it for stacks! In the next section, we are going to discuss
+about queues.
 
 \end{document}
 

@@ -57,17 +57,10 @@
   * Hash Tables, Sets, Maps
   * Hashing
   * Two-pointer
-  * Queue
-  * Deque
-  * Binary Tree
-  * Graph
   * Greedy
-* Dynamic Programming
-* Data Structures
   * Min max heaps
   * Policy based data structures
-  * Graph Data Structures
-  * Tree Data Structures
+* Dynamic Programming
 * Repetition, Consition, Functions, Bit manipulation
 * Algorithms
   * Greedy

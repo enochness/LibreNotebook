@@ -295,8 +295,10 @@ parts:
         sections:
           - { id: 26sbqhf, status: "===",
               title: "Lists and Linked Lists" }
-          - { id: 26psnnf, status: "0.0",
+          - { id: 26psnnf, status: "===",
               title: "Stack" }
+          - { id: 26yhwnl, status: "0.0",
+              title: "Queues" }
 
 
   - id: CS03
