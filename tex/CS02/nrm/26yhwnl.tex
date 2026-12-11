@@ -4,7 +4,351 @@
 
 \section{Queues}
 
+The next data structure that we are going to discuss is queue.
+Queue as an ADT is FIFO, which stands for First-In First-Out.
+Unlike stack which is LIFO data structure, queue let's whoever
+came first to go out first as well. Intuitively, you can think of it
+as a line where people coming in from \textbf{rear}, or tail,
+and going out from \textbf{front}, or head.
 
+Given its restrictions, some operations that can be performed with
+queue are \textbf{enqueue}, or push, and \textbf{dequeue}, or pop.
+Just as stack has \verb|top()|, we can also perform \textbf{front},
+or \textbf{peek}, to see whatever is in the front. We can also check
+whether the queue is empty in most implementations. One thing to note
+is that C++ uses \verb|push| and \verb|pop| instead of enqueue and
+dequeue, but let's stick with enqueue and dequeue because it is more
+widely used for queues. And just like stack, all these operations are
+constant time!
+
+Queue can be helpful when the requests should be handled sequentially.
+For instance, if we are scheduling a process, using printers, and just
+any applications where we need to wait until the previous process
+finishes, it is highly likely that we will be using queue.
+
+Now there are two famous ways of implementing queues with first one
+being arrays.
+
+\begin{cppbox}[rlink=CS02/nrm/26yhwnl-01.cpp]{26yhwnl-01}{26yhwnl-01}
+\begin{lstlisting}[style=cppstyle]
+bool isEmpty();
+bool isFull();
+void enqueue(int x);
+int dequeue();
+void printQueue();
+
+#define MAX_NUM 50
+int Q[MAX_NUM];
+int front = -1;
+int rear = -1;
+
+
+int main() {
+    printQueue();
+    enqueue(0); printQueue();
+    enqueue(1); printQueue();
+    enqueue(2); printQueue();
+    std::cout << dequeue() << " deleted!\n"; printQueue();
+    enqueue(3); printQueue();
+    enqueue(4); printQueue();
+    std::cout << dequeue() << " deleted!\n"; printQueue();
+    enqueue(5); printQueue();
+
+    return 0;
+}
+\end{lstlisting}
+\end{cppbox}
+
+First, this will be our implementation. The first two functions are
+quite self-evident so let's take a look at the last three functions.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+void enqueue(int x) {
+    if (isFull()) {
+        std::cout << "Error: The queue is full\n";
+    } else if (isEmpty()) {
+        front++;
+        rear++;
+        Q[rear] = x;
+    } else {
+        rear++;
+        Q[rear] = x;
+    }
+}
+\end{lstlisting}
+\end{basicbox}
+
+Starting with \verb|enqueue| function, we will first need to check
+whether the queue is full or not since we are using an array. If it is
+not but empty, we will make both \verb|front| and \verb|rear| as zero
+since we used $-1$ to imply that the queue is empty. If both are not
+the case, we can simply increment \verb|rear| and insert \verb|x| in
+the given position.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+int dequeue() {
+    if (isEmpty()) {
+        std::cout << "Error: The queue is empty\n";
+        return -1;
+    } else if (front == rear) {
+        int temp = front;
+        front = -1;
+        rear = -1;
+        return Q[temp];
+    } else {
+        front++;
+    }
+
+    return Q[front-1];
+}
+\end{lstlisting}
+\end{basicbox}
+
+Dequeue function basically works the same but we are reversing them.
+Instead of incrementing \verb|rear|, we will be incrementing
+\verb|front| and just not care about whatever is in the front for now.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+void printQueue() {
+    if (isEmpty()) {
+        std::cout << "Error: The queue is empty\n";
+        return;
+    }
+
+    for (int i = front; i <= rear; i++) {
+        std::cout << Q[i] << " ";
+    }
+    std::cout << "\n";
+}
+\end{lstlisting}
+\end{basicbox}
+
+Lastly, we can print from the start to end. Notice that our print
+function should adapt with how we implement queue. Running the program
+gives us the expected results!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+Error: The queue is empty
+0
+0 1
+0 1 2
+0 deleted!
+1 2
+1 2 3
+1 2 3 4
+1 deleted!
+2 3 4
+2 3 4 5
+\end{lstlisting}
+\end{outputbox}
+
+Now this works, for our example, but this is a terrible program.
+Indeed, if we dequeue $50$ times, we will run out of space! To resolve
+this, we can implement circular array where we can just continue
+rotating instead of wasting memory.
+
+The implementation with circular array is similar, but we will be
+using modular arithmetic. For my implementation, I defined the
+following function for convenience.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+int mod(int a, int n) {
+    return (a % n + n) % n;
+}
+\end{lstlisting}
+\end{basicbox}
+
+Also, others are pretty much the same except that we are using
+different numbers. Here is na example with \verb|enqueue| function.
+
+\begin{cppbox}[rlink=CS02/nrm/26yhwnl-02.cpp]{26yhwnl-02}{26yhwnl-02}
+\begin{lstlisting}[style=cppstyle]
+void enqueue(int x) {
+    if (isFull()) {
+        std::cout << "Error: The queue is full\n";
+    } else if (isEmpty()) {
+        front = mod(front+1, MAX_NUM);
+        rear = mod(rear+1, MAX_NUM);
+        Q[rear] = x;
+    } else {
+        rear = mod(rear+1, MAX_NUM);
+        Q[rear] = x;
+    }
+}
+\end{lstlisting}
+\end{cppbox}
+
+Compiling and running gives the same result.
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+Error: The queue is empty
+0
+0 1
+0 1 2
+0 deleted!
+1 2
+1 2 3
+1 2 3 4
+1 deleted!
+2 3 4
+2 3 4 5
+\end{lstlisting}
+\end{outputbox}
+
+Also, we can see that we can dequeue as much as we want and queue will
+work properly.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+printQueue();
+enqueue(0);
+for (int i = 0; i < 2 * MAX_NUM; i++) {
+    enqueue(0);
+    dequeue();
+}
+printQueue();
+\end{lstlisting}
+\end{basicbox}
+
+Running this returns the following with no errors involved with
+maximum number!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+Error: The queue is empty
+0
+\end{lstlisting}
+\end{outputbox}
+
+This works, but it's not the best solution if we don't know how
+many elements we need. Circular arrays still can get filled and
+creating a larger array and copying the existing data will cost linear
+time. Just like stack, we can use linked lists. If we are unsure
+of the number of elements, linked lists can help again by saving
+unused memory unlike array implementation.
+
+Unlike stack, we need two pointers \verb|front| and \verb|rear|
+for linked list implementation. This is because if we insert elements
+through our head to keep constant time for enqueue, the front must be
+at the end, which costs linear time for dequeue and front. Because we
+need to ensure constant time for all operations for queue, we will
+keep one more pointer to the front.
+
+\begin{cppbox}[rlink=CS02/nrm/26yhwnl-03.cpp]{26yhwnl-03}{26yhwnl-03}
+\begin{lstlisting}[style=cppstyle]
+struct Node {
+    int data;
+    Node* link;
+};
+Node* front = nullptr;
+Node* rear = nullptr;
+
+bool isEmpty();
+void enqueue(int x);
+int dequeue();
+int frontQueue();
+void printQueue();
+\end{lstlisting}
+\end{cppbox}
+
+Many of the implementation is similar to what we did earlier,
+so let's just look at enqueue and dequeue. Starting with enqueue,
+this is the same as normal insert at head for linked lists.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+void enqueue(int x) {
+    Node* temp = new Node();
+    temp->data = x;
+
+    if (isEmpty()) {
+        rear = temp;
+        front = temp;
+    } else {
+        rear->link = temp;
+        rear = temp;
+    }
+}
+\end{lstlisting}
+\end{basicbox}
+
+Notice that we don't need to check if the queue is full anymore!
+We can just insert elements as we would normally do. The same applies
+for dequeue.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+int dequeue() {
+    int data;
+    if (isEmpty()) {
+        std::cout << "Error: The queue is empty\n";
+        return -1;
+    } else if (rear == front) {
+        Node* temp = rear;
+        rear = nullptr;
+        front = nullptr;
+        data = temp->data;
+        delete temp;
+    } else {
+        Node* temp = front;
+        front = front->link;
+        data = temp->data;
+        delete temp;
+    }
+
+    return data;
+}
+\end{lstlisting}
+\end{basicbox}
+
+For dequeue, we are introducing temp variable to get correct links
+for \verb|front|. Good thing about linked list implementation is that
+we can free memory when we don't need them.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+int main() {
+    enqueue(0); printQueue();
+    enqueue(1); printQueue();
+    std::cout << dequeue() << " deleted!\n"; printQueue();
+    enqueue(2); printQueue();
+    enqueue(3); printQueue();
+    std::cout << dequeue() << " deleted!\n"; printQueue();
+    enqueue(4); printQueue();
+    std::cout << "Front: " << frontQueue() << "\n";
+
+    return 0;
+}
+\end{lstlisting}
+\end{basicbox}
+
+With our main function as above, running it gives the expected result!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+0
+0 1
+0 deleted!
+1
+1 2
+1 2 3
+1 deleted!
+2 3
+2 3 4
+Front: 2
+\end{lstlisting}
+\end{outputbox}
+
+This is it for queues! Normally we would use queues from the standard
+library, but we can also implement it with arrays and linked lists as
+shown above. In the next section, we are finally going to discuss
+about tree data structures!
 
 \end{document}
 
