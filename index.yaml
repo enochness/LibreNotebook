@@ -299,6 +299,8 @@ parts:
               title: "Stack" }
           - { id: 26yhwnl, status: "===",
               title: "Queues" }
+          - { id: 26nwnhk, status: "===",
+              title: "Introduction to Trees and Binary Trees" }
 
 
   - id: CS03

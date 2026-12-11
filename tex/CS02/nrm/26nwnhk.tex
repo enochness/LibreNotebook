@@ -1,0 +1,156 @@
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Introduction to Trees and Binary Trees}
+
+So far, we have discussed about \textbf{linear data structures}
+like array, linked list, stack, and queue. Some data structures,
+however, are not linear. Consider your file management or
+list of employees in a company. The most effective way to store
+such data is probably a \textbf{hierarchical data structure}.
+
+We should ideally consider many components before deciding what
+data structure to use. Informations like cost of operation, usage,
+and memory could be some examples. \textbf{Trees} are hierarchical
+data structure that stores information based on the previous data.
+We will discuss more on cost and usage, but for now, let's focus
+on important terms in trees.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={circle, draw, minimum size=8mm},
+    level distance=1.5cm,
+    level 1/.style={sibling distance=4.8cm},
+    level 2/.style={sibling distance=2.4cm},
+    level 3/.style={sibling distance=1.2cm},
+    scale=1.1
+]
+\node{1}
+    child { node{2}
+        child { node{4} }
+        child { node{5}
+            child { node{8} }
+            child { node{9} }
+            child { node{10} }
+        }
+    }
+    child { node{3}
+        child { node{6}
+            child { node{11} }
+        }
+        child { node{7} }
+    };
+\end{tikzpicture}
+\end{figure}
+
+From the diagram above, the circles are called \textbf{nodes}.
+The very first \textbf{node}, which is $1$ in this case, is known
+as \textbf{root}. The links, or \textbf{edges}, connect the nodes
+together in a tree. Any nodes directly below a node is called a
+\textbf{child} node and any nodes directly above a node is called
+a \textbf{parent} node. In this example, $4$ and $5$ are children
+of $2$ and $5$ is the parent of $8, 9, 10$.
+
+Nodes under the same parent are called \textbf{sibling}. In this
+example, $6, 7$ are siblings, but $10, 11$ are not. Using this
+convention, we can also define grandparents and cousins as well.
+If you can go to a node from another node, they have
+\textbf{ancestor} and \textbf{descendent} relationship.
+For example, $2$ is an ancestor of $8, 9, 10$ and $11$ is
+a descendent of $1$. Finally, any nodes with no children is known
+as a \textbf{leaf} node.
+
+If we consider $2$ as a root, we have a tree with six nodes.
+We say that such trees are \textbf{sub-trees} of another tree.
+This works because tree is a recursive data structure.
+
+\begin{important}
+By construction, we can see that a tree with $n$ nodes has
+exactly $n - 1$ edges.
+\end{important}
+
+The \textbf{depth} of a node $x$ is the number of edges that must
+be passed to go from root to $x$. For example, the depth of $1$
+would be zero and the depth of $10$ would be three. Similarly,
+the \textbf{height} of a node $x$ is the maximum number of edges
+it takes to go to a leaf node from $x$. In this example,
+the height of $2$ would be two. Lastly, the \textbf{height} of the
+tree is defined as the height of the root. In this example,
+the height of the tree would be three.
+
+\begin{important}
+The height of an empty tree is $-1$.
+\end{important}
+
+Now that we covered the basic terms, let's get into binary trees.
+
+\begin{definition}{}{}
+A \textbf{binary tree} is a tree with nodes that are parents of
+at most two children. A \textbf{strict binary tree}, or proper
+binary tree, is a tree of nodes with exactly $2$ or $0$ children.
+A \textbf{complete binary tree} is a binary tree in which the
+all levels, except possibly the last, are completely filled,
+and if the last level is not completely filled, then all its nodes
+are as left as possible. A \textbf{perfect binary tree} is a
+binary tree whose levels are all filled. A \textbf{balanced
+binary tree} is a tree in which the difference between the height
+of the sub-tree of all pairs of left and right nodes is at most $k$
+for some integer $k$.
+\end{definition}
+
+We would get more into the implementation later, but for binary trees,
+we would call the left and right nodes as \textbf{left child} and
+\textbf{right child}. If either child is missing, we would consider it
+\verb|NULL|. Here is an example diagram of a complete binary tree.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={circle, draw, minimum size=8mm},
+    level distance=1.5cm,
+    level 1/.style={sibling distance=4.8cm},
+    level 2/.style={sibling distance=2.4cm},
+    level 3/.style={sibling distance=1.2cm},
+    scale=1.1
+]
+\node{1}
+    child { node{2}
+        child { node{4}
+            child { node{8} }
+            child { node{9} }
+        }
+        child { node{5}
+            child { node{10} }
+            child[missing]
+        }
+    }
+    child { node{3}
+        child { node{6} }
+        child { node{7} }
+    };
+\end{tikzpicture}
+\end{figure}
+
+Notice that the maximum number of nodes at some level $n$ can be
+represented as $2^n$. Similarly, for a perfect binary tree with
+height $h$, the number of nodes would equal $2^0 + 2^1 + \cdots +
+2^h = 2^{h+1} - 1$. Using this equation, we could get $h$ from
+$n$ with $h = \log_2 (n+1) - 1$. Also, we could see that the
+height of a complete binary tree can be represented as
+$\lfloor \log_2 n \rfloor$. For any binary tree, using the same
+formula tells us that the minimum height should be
+$\lfloor \log_2 n \rfloor$ and the maximum height should be $n - 1$.
+
+To implement binary trees, we could dynamically create the nodes or
+use an array. But we will get more into implementation in latter
+sections. This was a brief introduction to trees and binary trees!
+They are used extensively in real world. Some examples include your
+file system, dictionary, and network routing algorithm. In the next
+section, we are going to discuss an effective way of organizing data
+with binary search trees.
+
+\end{document}
+
+
