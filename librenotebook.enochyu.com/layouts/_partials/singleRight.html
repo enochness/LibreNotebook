@@ -51,16 +51,16 @@
     </li>
   </ul>
 
-  {{ $notes := 0 }}
-  {{ $sections := 0 }}
-  {{ range hugo.Data.index.parts }}
-    {{ $notes = add $notes (len .notes) }}
-    {{ range .notes }}
-      {{ $sections = add $sections (len .sections) }}
-    {{ end }}
-  {{ end }}
-  {{ $figures := add (len (readDir "static/svg"))
-                     (len (readDir "static/img")) }}
+  {{- $notes := 0 }}
+  {{- $sections := 0 }}
+  {{- range hugo.Data.index.parts }}
+    {{- $notes = add $notes (len .notes) }}
+    {{- range .notes }}
+      {{- $sections = add $sections (len .sections) }}
+    {{- end }}
+  {{- end }}
+  {{- $figures := add (len (readDir "static/svg"))
+                      (len (readDir "static/img")) }}
   <hr>
   <h3>Statistics</h3>
   <ul class="single-right-stats" style="padding-bottom: 0.5rem;">

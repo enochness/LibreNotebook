@@ -4,6 +4,11 @@
   --toc-width: 350px;
 }
 
+main ::selection {
+  background: var(--accent-color2);
+  color: black;
+}
+
 main {
   flex: 1;
 }
@@ -255,8 +260,25 @@ main:has(> .error-page) {
 
 
 /* Zen Mode */
+@media (min-width: 912px) {
+  .single-right-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: var(--toc-width);
+    border-bottom: 2px solid black;
+  }
+  .zen .single-right-buttons {
+    display: block;
+    width: auto;
+  }
+}
+
 .zen-toggle {
-  position: fixed;
   z-index: 2;
   border: none;
   top: 0;
@@ -274,11 +296,9 @@ main:has(> .error-page) {
   font-size: 1.5rem;
   background-color: black;
   color: white;
-  width: calc(var(--toc-width) - 2px);
+  width: 100%;
   padding-top: calc(0.3rem + 2px);
   padding-bottom: 0.3rem;
-  border-left: 2px solid black;
-  border-bottom: 2px solid black;
   transition: 0.3s;
 }
 .zen .zen-on {
@@ -293,6 +313,9 @@ main:has(> .error-page) {
 .zen-off:hover {
   background-color: white;
   color: black;
+}
+.zen .single-right-buttons {
+  border: none;
 }
 @media (min-width: 912px) {
   .zen .single-right {
@@ -309,6 +332,37 @@ main:has(> .error-page) {
   .zen #index-toc:hover {
     left: 0;
   }
+}
+
+
+.search-open {
+  border: none;
+  border-left: 2px solid black;
+  font-family: inherit;
+  cursor: pointer;
+}
+#search {
+  width: 40vw;
+  margin-top: 8vh;
+}
+#search input {
+  border: none;
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+}
+#search-output {
+  max-height: 70vh;
+  overflow: auto;
+}
+#search a {
+  display: block;
+  padding: 0.2rem;
+  border-top: 1px solid gray;
+  color: inherit;
+}
+#search b {
+  display: block;
 }
 
 

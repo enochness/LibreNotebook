@@ -1,0 +1,19 @@
+{{- $names := dict -}}
+{{- range $part := hugo.Data.index.parts -}}
+  {{- $names = merge $names (dict (lower .id) .title) -}}
+  {{- range .notes -}}
+    {{- $names = merge $names (dict .id
+      (printf "%s | %s" $part.title .title)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $client := site.SearchClient | minify -}}
+{{- $script := resources.Get "js/search.js" -}}
+
+<div id="search" popover data-client="{{ $client.RelPermalink }}"
+     data-names="{{ $names | jsonify }}">
+  <input id="search-input" type="search" placeholder="Search LibreNotebook"
+         aria-label="Search" autofocus>
+  <div id="search-output"></div>
+</div>
+<script type="module" src="{{ $script.RelPermalink }}"></script>
+

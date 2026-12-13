@@ -14,16 +14,16 @@
 </script>
 
 {{ $title := "LibreNotebook" }}
-{{ with .File }}
-  {{ $id := .ContentBaseName }}
-  {{ range hugo.Data.index.parts }}
-    {{ $part := . }}
-    {{ if eq (lower .id) $id }}{{ $title = printf "LibreNotebook - %s" .title }}{{ end }}
-    {{ range .notes }}{{ range .sections }}
-      {{ if eq .id $id }}{{ $title = printf "LibreNotebook - %s · %s" .title $part.title }}{{ end }}
-    {{ end }}{{ end }}
-  {{ end }}
-{{ end }}
+{{- with .File }}
+  {{- $id := .ContentBaseName }}
+  {{- range hugo.Data.index.parts }}
+    {{- $part := . }}
+    {{- if eq (lower .id) $id }}{{ $title = printf "LibreNotebook - %s" .title }}{{ end }}
+    {{- range .notes }}{{ range .sections }}
+      {{- if eq .id $id }}{{ $title = printf "LibreNotebook - %s · %s" .title $part.title }}{{ end }}
+    {{- end }}{{ end }}
+  {{- end }}
+{{- end }}
 <title>{{ $title }}</title>
 <meta property="og:title" content="{{ $title }}" />
 

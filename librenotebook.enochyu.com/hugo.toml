@@ -35,16 +35,6 @@ author = "Enoch Yu"
 
 [search]
   enable = true
-  fragments = false
-  outputFormat = 'html'
-  path = '_search'
-  positions = true
-  [search.fields]
-    content = 1
-    description = 2
-    headings = 3
-    keywords = 3
-    summary = 2
-    title = 5
+  fragments = true
 
 

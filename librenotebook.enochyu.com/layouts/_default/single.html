@@ -1,8 +1,14 @@
 {{ define "main" }}
-<button class="zen-toggle" data-toggle="zen" title="Toggle Zen Mode">
-  <span class="zen-off">Hide Me!</span>
-  <i class="fa-solid fa-yin-yang zen-on"></i>
-</button>
+<div class="single-right-buttons">
+  <button class="zen-off search-open" popovertarget="search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Search
+  </button>
+  <button class="zen-toggle" data-toggle="zen" title="Toggle Zen Mode">
+    <span class="zen-off">Hide Me!</span>
+    <i class="fa-solid fa-yin-yang zen-on"></i>
+  </button>
+</div>
 <section class="single">
   <aside class="single-left">
     {{ partial "singleLeft.html" . }}
