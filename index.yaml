@@ -301,6 +301,8 @@ parts:
               title: "Queues" }
           - { id: 26nwnhk, status: "===",
               title: "Introduction to Trees and Binary Trees" }
+          - { id: 26qymcx, status: "0.0",
+              title: "Binary Search Tree" }
 
 
   - id: CS03

@@ -1,0 +1,280 @@
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Binary Search Tree}
+
+Binary Search Tree (BST) is a specific type of binary tree that is
+extremely popular in computer. Trees by nature can be very expensive
+to perform operations like search and inspect, which includes insert
+and remove. BST improves this issue by introducing binary search
+in its operations, which can have $\mathcal{O}(\log n)$. Indeed,
+BST can be better than some linear data structures we discussed
+earlier for certain very important operations.
+
+\begin{center}
+\begin{tabular}{l|ccc}
+    & Search & Insert & Remove \\
+    \hline
+    Unsorted Array
+        & $\mathcal{O}(n)$
+        & $\mathcal{O}(1)$
+        & $\mathcal{O}(n)$ \\
+    Sorted Array
+        & $\mathcal{O}(\log n)$
+        & $\mathcal{O}(n)$
+        & $\mathcal{O}(n)$ \\
+    Linked List
+        & $\mathcal{O}(n)$
+        & $\mathcal{O}(1)$
+        & $\mathcal{O}(n)$ \\
+    Balanced BST
+        & $\mathcal{O}(\log n)$
+        & $\mathcal{O}(\log n)$
+        & $\mathcal{O}(\log n)$
+\end{tabular}
+\end{center}
+
+So what is a BST?
+
+\begin{definition}{}{}
+A \textbf{Binary Search Tree} is a binary tree in which the nodes are
+sorted in a way that all the nodes in the left sub-tree are less than
+or equal to to their respective root and all the nodes in the right
+sub-tree are greater than their respective root.
+\end{definition}
+
+This is one way to define it, but for the sake of simplicity, we would
+consider the left sub-tree to be strictly less and the BST to be
+balanced most of the time. Here is an example of a BST.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={circle, draw, minimum size=8mm},
+    level distance=1.5cm,
+    level 1/.style={sibling distance=4cm},
+    level 2/.style={sibling distance=2cm}
+]
+\node{10}
+    child { node{5}
+        child { node{2} }
+        child { node{7} }
+    }
+    child { node{15}
+        child { node{12} }
+        child { node{18} }
+    };
+\end{tikzpicture}
+\end{figure}
+
+This is a BST because $2 < 5 < 7 < 10$ and $10 < 12 < 15 < 18$.
+Say we want to find the node $12$. We can compare $12$ with $10$
+and move to respective direction. Then, we can compare it with
+$15$ and again move either to the left and the right. This binary
+tree is sorted and gives as binary search algorithm when we want
+to search a node. With this algorithm, this tree can get increasingly
+efficient compared to linear structures like arrays and linked lists.
+
+Though this is efficient for a balanced BST, consider a BST that is
+deep only to the right or to the left. If that is the case, which is
+the worst case for searching, the time complexity becomes linear.
+So the time complexity of a BST is at least $\mathcal{O}(\log n)$
+and at most $\mathcal{O}(n)$. The strategy of deleting a node is
+a little more complicated, but inserting a node can be thought as
+the same as the search that we just discussed.
+
+Now let's see how we can implement BST in C++. We will be using a
+linked list the connect the nodes and keep track of our root node.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+Node* root = nullptr;
+\end{lstlisting}
+\end{basicbox}
+
+This time, we will be tracking the pointer for both left and right
+nodes because that's how binary tree works! Now here is the insert
+function.
+
+\begin{cppbox}[rlink=CS02/nrm/26qymcx-01.cpp]{26qymcx-01}{26qymcx-01}
+\begin{lstlisting}[style=cppstyle]
+Node* insert(Node* root, int x) {
+    if (root == nullptr) {
+        root = new Node;
+        root->data = x;
+        root->left = nullptr;
+        root->right = nullptr;
+    } else if (x <= root->data) {
+        root->left = insert(root->left, x);
+    } else {
+        root->right = insert(root->right, x);
+    }
+
+    return root;
+}
+\end{lstlisting}
+\end{cppbox}
+
+As you can see from above, we can easily define the insert function
+by recursion because BST is naturally recursive. To test if our
+insertion works properly, we could try searching for the node after
+inserting it.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+bool searchNode(Node* root, int x) {
+    if (root == nullptr) {
+        return false;
+    } else if (root->data == x) {
+        return true;
+    }
+
+    if (x <= root->data) {
+        return searchNode(root->left, x);
+    } else {
+        return searchNode(root->right, x);
+    }
+}
+\end{lstlisting}
+\end{basicbox}
+
+This uses the same idea! Now let's run the main function below to see
+if both our functions work.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+int main() {
+    root = insert(root, 0); root = insert(root, 1);
+    root = insert(root, 2); root = insert(root, 3);
+    root = insert(root, 4); root = insert(root, 5);
+    root = insert(root, 6); root = insert(root, 7);
+    root = insert(root, 8); root = insert(root, 9);
+
+    int x;
+    std::cout << "Enter x: ";
+    std::cin >> x;
+    if (searchNode(root, x)) {
+        std::cout << "Node found!\n";
+    } else {
+        std::cout << "We don't have " << x << "\n";
+    }
+
+    return 0;
+}
+\end{lstlisting}
+\end{basicbox}
+
+Compiling and running, we get the following result.
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+$ ./program
+Enter x: 0
+Node found!
+
+$ ./program
+Enter x: 5
+Node found!
+
+$ ./program
+Enter x: 10
+We don't have 10
+\end{lstlisting}
+\end{outputbox}
+
+Seems like this works! Now before we get into deleting the nodes,
+which is a little more complicated than what we have, let's solve
+some practice problems on BST.
+
+\begin{problem}{}{}
+Given a Binary Search Tree, find the minimum and maximum element.
+\end{problem}
+\begin{solution}
+There are few ways of solving this problem. The first way is
+to use the fact that the minimum would lie in the leftmost node and
+the rightmost node gives the maximum. Writing that in code,
+we would get the following.
+
+\begin{cppboxSolution}{26qymcx-02}{26qymcx-02}
+\begin{lstlisting}[style=cppstyle]
+int findMin(Node* root) {
+    if (root == nullptr) {
+        return -1;
+    }
+
+    Node* temp = root;
+    while (temp->left != nullptr) {
+        temp = temp->left;
+    }
+    return temp->data;
+}
+
+int findMax(Node* root) {
+    if (root == nullptr) {
+        return -1;
+    }
+
+    Node* temp = root;
+    while (temp->right != nullptr) {
+        temp = temp->right;
+    }
+    return temp->data;
+}
+\end{lstlisting}
+\end{cppboxSolution}
+
+Running these from the previous program works as intended!
+
+The second solution is to use recursion. Because trees are naturally
+recursive, recursion can come very handy when solving problems
+involving trees.
+
+\begin{cppboxSolution}{26qymcx-03}{26qymcx-03}
+\begin{lstlisting}[style=cppstyle]
+int findMin(Node* root) {
+    if (root == nullptr) {
+        return -1;
+    }
+
+    Node* temp = root;
+    if (temp->left == nullptr) {
+        return temp->data;
+    } else {
+        return findMin(temp->left);
+    }
+}
+
+int findMax(Node* root) {
+    if (root == nullptr) {
+        return -1;
+    }
+
+    Node* temp = root;
+    if (temp->right == nullptr) {
+        return temp->data;
+    } else {
+        return findMax(temp->right);
+    }
+}
+\end{lstlisting}
+\end{cppboxSolution}
+
+This works just like the previous one and completes the problem!
+\end{solution}
+
+Here is another problem.
+
+
+
+
+
+
+\end{document}
+
+
