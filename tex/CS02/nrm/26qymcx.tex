@@ -270,10 +270,179 @@ This works just like the previous one and completes the problem!
 
 Here is another problem.
 
+\begin{problem}{}{}
+Given a node of a binary tree, find its height.
+\end{problem}
+\begin{solution}
+The solution to this solution is quite simple. If we have a null
+pointer, then we give the height $-1$. If not, it is one plus the
+the height of the left child or the right child, and which ever is
+the greatest. We need to add one because if the node has no child,
+then the height is $0$ not $-1$. Also, we need to add one to
+accumulate the travel. Here is an example implementation.
 
+\begin{cppboxSolution}{26qymcx-04}{26qymcx-04}
+\begin{lstlisting}[style=cppstyle]
+int findHeight(Node* root) {
+    int h;
+    if (root == nullptr) {
+        h = -1;
+        return h;
+    } else {
+        return std::max(findHeight(root->left),
+                        findHeight(root->right)) + 1;
+    }
+}
+\end{lstlisting}
+\end{cppboxSolution}
 
+And this completes the problem!
+\end{solution}
 
+Now finally let's discuss how to delete a node from BST. When we
+are going to delete a node, there are three different cases.
+The first case is when the node that we are going to delete has
+no child. This case is pretty straightforward. We can just literally
+delete the link and the link from the memory. The second case is when
+there is one child. This case too is pretty straightforward. We can
+delete the current node, and connect its child to its parent.
 
+The last case is when there are two children and where it can be
+slightly tricky. Unlike the case where we had only one child,
+we cannot just delete the node and connect either one of the child
+to their grandparent. One way we can solve is by breaking down this
+into a more simple problem.
+
+Let's take a look at the greatest node from the left child. That node
+will have no child at all because it will be the rightmost and deepest
+descendent of the left child. Also, we can see that this node can be
+the parent of the left child because it is greater than all the nodes.
+Now this node is smaller than all the descendant of the right child of
+the node that we want to delete by construction. Meaning, the node can
+be the parent of the right child of the node that we want to delete.
+Aha! What we can do now is copy the value of the greatest node in the
+left child and replace it with the node that we want to delete. Then,
+we can delete the greatest node of the left child in its original
+position because we already pasted it. We just deleted a node!
+
+The same strategy work if we choose to use the minimum node from the
+right child. This works because the node can be the parent of both
+children of the node that we want to delete. Now let's code this up!
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+if (root == nullptr) {
+    std::cout << "Error: empty root\n";
+    return nullptr;
+}
+\end{lstlisting}
+\end{basicbox}
+
+First, we are going to throw an error if the tree is empty. If it is
+not empty, then we are going to look for, or recursively redefine,
+the sub-tree that we are modifying
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+if (x < root->data) root->left = deleteNode(root->left, x);
+else if (x > root->data) root->right = deleteNode(root->right, x);
+\end{lstlisting}
+\end{basicbox}
+
+If we found the node, then we will perform what we discussed earlier.
+Let's start with the first case.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+if (root->left == nullptr && root->right == nullptr) {
+    delete root;
+    root = nullptr;
+}
+\end{lstlisting}
+\end{basicbox}
+
+In this case, if the node does not have any child, then we are
+literally going to delete it and make it null pointer so that its
+parent will point to null. Here is the second case.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+else if (root->left == nullptr) {
+    Node* temp = root;
+    root = root->right;
+    delete temp;
+} else if (root->right == nullptr) {
+    Node* temp = root;
+    root = root->left;
+    delete temp;
+}
+\end{lstlisting}
+\end{basicbox}
+
+If there is only one child, then we will use the temp variable to
+free memory after redefining the link between the child and the
+parent of the node that we are deleting. Lastly, here is the final
+case.
+
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+else {
+    Node* temp = root->left;
+    while (temp->right != nullptr) temp = temp->right;
+    root->data = temp->data;
+    root->left = deleteNode(root->left, temp->data);
+}
+\end{lstlisting}
+\end{basicbox}
+
+This time I used the left sub-tree. Here, we found the node with
+the greatest value, replace it with the current node we are deleting,
+and deleting the node that we just replaced with. Now let's run the
+following main function to see if it actually works.
+
+\begin{cppbox}[rlink=CS02/nrm/26qymcx-01.cpp]{26qymcx-05}{26qymcx-05}
+\begin{lstlisting}[style=cppstyle]
+root = insertNode(root, 0); root = insertNode(root, 1);
+root = insertNode(root, 2); root = insertNode(root, 3);
+root = insertNode(root, 4); root = insertNode(root, 5);
+root = insertNode(root, 6); root = insertNode(root, 7);
+root = insertNode(root, 8); root = insertNode(root, 9);
+
+int n;
+while (true) {
+    std::cout << "Enter a node to delete (-1 to exit): ";
+    std::cin >> n;
+    if (n == -1) {
+        break;
+    } else {
+        root = deleteNode(root, n);
+        if (!searchNode(root, n)) {
+            std::cout << n << " is not in the tree\n";
+        }
+    }
+}
+\end{lstlisting}
+\end{cppbox}
+
+Compiling and running, we get the following result.
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+Enter a node to delete (-1 to exit): 0
+0 is not in the tree
+Enter a node to delete (-1 to exit): 1
+1 is not in the tree
+Enter a node to delete (-1 to exit): 2
+2 is not in the tree
+Enter a node to delete (-1 to exit): 3
+3 is not in the tree
+Enter a node to delete (-1 to exit): -1
+\end{lstlisting}
+\end{outputbox}
+
+This delete function appears to work properly! This is it for this
+section. In the next section, we are going to discuss more on binary
+trees and tree traversal.
 
 \end{document}
 
