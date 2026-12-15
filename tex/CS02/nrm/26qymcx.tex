@@ -440,9 +440,52 @@ Enter a node to delete (-1 to exit): -1
 \end{lstlisting}
 \end{outputbox}
 
-This delete function appears to work properly! This is it for this
-section. In the next section, we are going to discuss more on binary
-trees and tree traversal.
+This delete function appears to work properly! Before we wrap up this
+section, let's solve a practice problem.
+
+\begin{problem}{}{}
+Given a tree, determine whether the tree is a BST.
+\end{problem}
+\begin{solution}
+First, we can see that an empty tree is a BST. If the tree is not
+empty, then, depending on the tree, we need to compare the maximum
+value of the left sub-tree and/or the minimum value of the right
+sub-tree with the value of the root. Then, we can recursively
+check the sub-trees. Here is an implementation in C++.
+
+\begin{cppboxSolution}{26qymcx-06}{26qymcx-06}
+\begin{lstlisting}[style=cppstyle]
+bool isBST(Node* root) {
+    if (root == nullptr) return true;
+
+    if (root->left != nullptr && root->right != nullptr) {
+        if (findMax(root->left) <= root->data &&
+            findMin(root->right) > root->data &&
+            isBST(root->left) && isBST(root->right)) {
+            return true;
+        }
+    } else if (root->left != nullptr) {
+        if (findMax(root->left) <= root->data &&
+            isBST(root->left)) {
+            return true;
+        }
+    } else if (root->right != nullptr) {
+        if (findMin(root->right) > root->data &&
+            isBST(root->right)) {
+            return true;
+        }
+    } else return true;
+
+    return false;
+}
+\end{lstlisting}
+\end{cppboxSolution}
+
+This completes the problem!
+\end{solution}
+
+This is it for this section. In the next section, we are going to
+discuss more on binary trees and tree traversal.
 
 \end{document}
 

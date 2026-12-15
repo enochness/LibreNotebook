@@ -1,0 +1,268 @@
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Binary Tree Traversal}
+
+So far, we discussed about the basic concepts and implementation of
+trees. But there are more ways to implement them in C++!
+More specifically, we haven't discussed about potential ways of
+visiting each node in a given tree. As always, let's get started with
+the definition.
+
+\begin{definition}{}{}
+\textbf{Tree traversal} is a process in which each node of a tree is
+visited exactly once in an order.
+\end{definition}
+
+For the sake of simplicity, let's consider visiting a node as reading
+a node in this section. Now let's think about it. Say we have a tree
+and we want to visit all its nodes exactly once. One way we might do
+this is by visiting every node level by level, which is a
+breadth-first approach. Another way might be visiting all the nodes in
+a sub-tree and moving on to the next sub-tree, which is a depth-first
+approach. Consider the following tree.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={circle, draw, minimum size=8mm},
+    level distance=1.5cm,
+    level 1/.style={sibling distance=4.8cm},
+    level 2/.style={sibling distance=2.4cm},
+    level 3/.style={sibling distance=1.2cm},
+    scale=1.1
+]
+\node{A}
+    child { node{B}
+        child { node{D}
+            child { node{H} }
+            child { node{I} }
+        }
+        child { node{E} }
+    }
+    child { node{C}
+        child { node{F}
+            child { node{J} }
+            child { node{K}
+                child{ node{L} }
+                child[missing]
+            }
+        }
+        child { node{G} }
+    };
+\end{tikzpicture}
+\end{figure}
+
+If we take the first approach, our order would be the following.
+\[
+\text{A, B, C, D, E, F, G, H, I, J, K, L}
+\]
+Now how do we implement this? There is no link from C to D or G to H.
+How do we know where to go next?
+
+One approach to this problem is using queue. What we are going to do
+is we first will push the root A to the queue. Then, we are going to
+push its children B and C as well. So in our queue, we have A, B, C.
+Next, since A is the node that we want the visit, we are going to
+process it and pop it from the queue. So far, we processed A and have
+B and C in our queue. Then, we are going to process whatever is in
+the front of the queue, which is B. But before processing B, we are
+going to push its children, if any. So in this case, we have D and E
+so we are going to push it. Actually the order doesn't really matter.
+You can process it and push it. After doing that, we processed A, B
+and have C, D, E in our queue because we will pop B after processing
+and pushing its children. Similarly, we will do the same for C so we
+process A, B, C and have D, E, F, G in our queue. Continuing,
+\textbf{level-order traversal} works!
+
+Looking at this method, can see that the time complexity is
+$\mathcal{O}(N)$ since we are visiting all nodes and the space
+complexity is $\mathcal{O}(1)$ in the best scenario and
+$\mathcal{O}(n)$ in the worst, or normal, case. With this in mind,
+let's code this up!
+
+\begin{cppbox}[rlink=CS02/nrm/26gpdvs-01.cpp]{26gpdvs-01}{26gpdvs-01}
+\begin{lstlisting}[style=cppstyle]
+void traverse(Node* root) {
+    std::queue<Node*> Q;
+    Q.push(root);
+    while (!Q.empty()) {
+        Node* temp = Q.front();
+        std::cout << temp->data << ", ";
+        if (temp->left != nullptr) Q.push(temp->left);
+        if (temp->right != nullptr) Q.push(temp->right);
+        Q.pop();
+    }
+    std::cout << "\n";
+}
+\end{lstlisting}
+\end{cppbox}
+
+I have manually built the tree, and running the program gives the
+following output.
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+A B C D E F G H I J K L
+\end{lstlisting}
+\end{outputbox}
+
+Another way of traveling is through depth-first approach.
+
+\subsection{Preorder, Inorder, and Postorder}
+
+As the name suggests, preorder, inorder, and postorder differs by
+the order in which we process the nodes.
+\begin{center}
+\begin{tabular}{ccccc}
+    Preorder  & $\implies$ & \textbf{root} & left & right \\
+    Inorder   & $\implies$ & left & \textbf{root} & right \\
+    Postorder & $\implies$ & left & right & \textbf{root}
+\end{tabular}
+\end{center}
+Brining back our previous tree below, let's see how the output will
+look like if we implement preorder, inorder, or postorder traversal.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={circle, draw, minimum size=8mm},
+    level distance=1.5cm,
+    level 1/.style={sibling distance=4.8cm},
+    level 2/.style={sibling distance=2.4cm},
+    level 3/.style={sibling distance=1.2cm},
+    scale=1.1
+]
+\node{A}
+    child { node{B}
+        child { node{D}
+            child { node{H} }
+            child { node{I} }
+        }
+        child { node{E} }
+    }
+    child { node{C}
+        child { node{F}
+            child { node{J} }
+            child { node{K}
+                child{ node{L} }
+                child[missing]
+            }
+        }
+        child { node{G} }
+    };
+\end{tikzpicture}
+\end{figure}
+
+First, let's start with preorder. In preorder traversal, we will go
+DLR, or data, left, and right. So we first read A, then move to its
+left sub-tree, which is the tree with root B. Then, we read B,
+then move to D, then H. After reading H, we will go to I since
+H has no children. Then, we go back to E, then C. Continuing this
+process, we will get the following order.
+\[
+\text{A, B, D, H, I, E, C, F, J, K, L, G}
+\]
+With inorder traversal, we will first travel to the left so we travel
+A, B, D, and H. Since H has no children, we process it. Then, we will
+process D and I. Similarly, we go back B, E, then back to A and C.
+If we do this for all nodes, then we will get the following order.
+\[
+\text{H, D, I, B, E, A, J, F, L, K, C, G}
+\]
+Also, inorder traversal will give a sorted output! Lastly, for post
+order, we will get the sub-trees first. Starting from A, we will
+travel all the way to H, then process H, I, and D. Then, process E,
+then B, and so on. Continuing, we get the following order.
+\[
+\text{H, I, D, E, B, J, L, K, F, G, C, A}
+\]
+We can see that the time complexity of these traversal would be
+$\mathcal{O}(n)$ and space complexity will be $\mathcal{O}(h)$ if we
+use recursion where $h$ is the height. So in the worst case,
+the space complexity will be $\mathcal{O}(n)$ and the best and average
+case would be $\mathcal{O}(\log n)$. Now let's code these up!
+
+The solution to this problem is rather simple if we use recursion.
+
+\begin{cppbox}[rlink=CS02/nrm/26gpdvs-02.cpp]{26gpdvs-02}{26gpdvs-02}
+\begin{lstlisting}[style=cppstyle]
+void preorderTraversal(Node* root) {
+    if (root == nullptr) return;
+    std::cout << root->data << " ";
+    preorderTraversal(root->left);
+    preorderTraversal(root->right);
+}
+void inorderTraversal(Node* root) {
+    if (root == nullptr) return;
+    inorderTraversal(root->left);
+    std::cout << root->data << " ";
+    inorderTraversal(root->right);
+}
+void postorderTraversal(Node* root) {
+    if (root == nullptr) return;
+    postorderTraversal(root->left);
+    postorderTraversal(root->right);
+    std::cout << root->data << " ";
+}
+\end{lstlisting}
+\end{cppbox}
+
+Running them, we have expected results!
+
+\begin{outputbox}
+\begin{lstlisting}[style=basic]
+A B D H I E C F J K L G
+H D I B E A J F L K C G
+H I D E B J L K F G C A
+\end{lstlisting}
+\end{outputbox}
+
+Before we wrap up this section, let's solve a practice problem.
+
+\begin{problem}{}{}
+Find the inorder successor of a node in a BST.
+\end{problem}
+\begin{solution}
+First, it is not hard to notice that the inorder successor of a node
+is the leftmost node of its right sub-tree if it has any. If the node
+does not have any right sub-tree, then we need to go up the tree.
+If the ancestor is left to the node, then we already passed that.
+So if a node does not have right child, we need to find the closest
+ancestor that is right of the node. Here is an implementation in C++.
+
+\begin{cppboxSolution}{26gpdvs-03}{26gpdvs-03}
+\begin{lstlisting}[style=cppstyle]
+int findInorderSuccessor(Node* node) {
+    if (node->right != nullptr) {
+        Node* temp = node->right;
+        while (temp->left != nullptr) {
+            temp = temp->left;
+        }
+        return temp->data;
+    }
+
+    Node* temp = A;
+    Node* ans = nullptr;
+    while (temp != node) {
+        if (node->data <= temp->data) {
+            ans = temp;
+            temp = temp->left;
+        } else temp = temp->right;
+    }
+    if (ans != nullptr) return ans->data;
+    else return -1;
+}
+\end{lstlisting}
+\end{cppboxSolution}
+
+This completes the problem.
+\end{solution}
+
+This is it for trees! In the next section, we are going to discuss
+another nonlinear data structure graph.
+
+\end{document}
+
+
