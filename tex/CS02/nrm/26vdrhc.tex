@@ -1,0 +1,156 @@
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Introduction to Graphs}
+
+For our last section of this note, let's discuss about graphs.
+Graphs, like trees, are also non-linear data structure. In fact,
+tree is an example of a graph. So in this section, we are going to
+generalize some of our terms and discuss different properties of
+graphs not present in trees. First, consider the following diagram.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+        vertex/.style={circle, draw, minimum size=8mm},
+        edge/.style={thick},
+        scale=1.1
+    ]
+    \node[vertex] (A) at (-1,1) {};
+    \node[vertex] (B) at (0.5,-0.5) {};
+    \node[vertex] (C) at (3.5,0.2) {};
+    \node[vertex] (D) at (2.5,1.5) {};
+    \node[vertex] (E) at (-2,-1) {};
+    \node[vertex] (F) at (4,-2) {};
+    \node[vertex] (G) at (0,-2.5) {};
+
+    \foreach \a/\b in {A/E, A/B, A/C, A/D, B/F, C/G, C/F, D/G, E/F}
+        \draw[edge] (\a) -- (\b);
+\end{tikzpicture}
+\end{figure}
+
+Just like trees, we call the circles \textbf{nodes},
+or \textbf{vertices} and the lines as \textbf{edges}. Trees are
+special type of graph with the rule of descending, but usually
+graphs don't have specific rules for connections unless stated
+otherwise. So unlike trees of $N$ nodes that can have at most
+$N - 1$ edges, graphs like the one above can have as many as
+$\frac{N(N-1)}{2}$ edges.
+
+\begin{definition}{}{}
+Given a set of vertices $V$ and edges $E$, a \textbf{graph} $G$ is
+defined as the ordered pair of $V$ and $E$.
+\[
+G \coloneqq (V, E)
+\]
+\end{definition}
+
+Many times, a graph can have \textbf{directed} and \textbf{undirected}
+edges. If we have a directed edge, we would use an ordered pair and
+if we have an undirected edge, we can use a set notation since
+direction doesn't really matter.
+
+\begin{definition}{}{}
+A \textbf{digraph} is a directed graph.
+\end{definition}
+
+Undirected graph doesn't have fancy name like digraph, but when we say
+graph, we would normally refer it to as an undirected graph.
+Some examples of a graph could be a social network. If you are a
+friend of Bob, then Bob is also a friend of yours. An example of a
+digraph is another social network. Say you love Bob. But Bob doesn't
+love you back! We can use digraph to model this tragedy. Some famous
+problems involving graph is finding the length of shortest path
+from one to the other or finding connections with length $n$.
+Here is an example of a digraph.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+        vertex/.style={circle, draw, minimum size=8mm},
+        edge/.style={thick},
+        dedge/.style={thick, ->},
+        scale=1.1
+    ]
+    \node[vertex] (A) at (-1,1) {A};
+    \node[vertex] (B) at (0.5,-0.5) {B};
+    \node[vertex] (C) at (3.5,0.2) {C};
+    \node[vertex] (D) at (2.5,1.5) {D};
+    \node[vertex] (E) at (-2,-1) {E};
+    \node[vertex] (F) at (4,-2) {F};
+    \node[vertex] (G) at (0,-2.5) {G};
+
+    \foreach \a/\b in {A/E, A/C, A/D, B/F}
+        \draw[edge] (\a) -- (\b);
+    \foreach \a/\b in {B/A, C/G, C/F, G/D, F/E}
+        \draw[dedge] (\a) -- (\b);
+\end{tikzpicture}
+\end{figure}
+
+Sometimes, a graph can be weighted. Normally, we would consider the
+weight of each edge as $1$ unit if it is unweighted graph. But if it
+is weighted, meaning some edges are thicker than the others, then we
+need to consider their weight. For example, not all roads have the
+same length, so road network would use a weighted graph. Some road
+network can be a weighted digraph. Say you can go to town $A$ to
+town $B$, but not $B$ to $A$. Then, we have a weighted digraph!
+Each weight can also represent the cost of each edge.
+
+Now some graphs have \textbf{self-loop}. You love yourself. Then in
+the graph representing love network, you will have an edge from
+yourself that points to yourself! If there are two or more edges
+connecting the same pair of nodes, then we call it \textbf{multiedge}.
+
+\begin{definition}{}{}
+A \textbf{simple graph} is a graph with no self-loops or multiedges.
+\end{definition}
+
+Generally, we would be dealing with a simple graph.
+
+Now let's discuss about number of edges. Just like in math, we will
+be using the notation $|V|$ and $|E|$ to represent the number of
+vertices and edges respectively. For a directed edge, we can see
+that $0 \leq |E| \leq |V|(|V| - 1)$. For an undirected edge,
+because we need to consider duplicates, $0 \leq |E| \leq
+\frac{|V|(|V| - 1)}{2}$ holds. Of courses these inequalities assume
+that we don't have any self-loop or multiedge.
+
+We say a graph is \textbf{dense} if there are sufficiently many edges.
+A graph is \textbf{sparse} if there are sufficiently few edges.
+The number of edges that define whether a graph is dense or sparse
+depends on the situation, but we would expect most graphs to be
+sparse.
+
+\begin{definition}{}{}
+Given a tree, a sequence of vertices such that each adjacent pair of
+the vertices is connected by an edge is known as a \textbf{path},
+or \textbf{walk}. If no vertices are repeated, such path is called a
+\textbf{simple path}. A walk with no repeated edge is called a
+\textbf{trail}.
+\end{definition}
+
+In our graph above, an example path would be $\langle C, F, E, A, D
+\rangle$. Sometimes, path are just called as walk and a simple path
+is called path.
+
+We say a graph is \textbf{strongly connected} if given any vertex,
+there exists a path to travel to the other vertex. We say a graph
+is \textbf{weakly connected} if the graph will be connected when the
+direction of the edges are ignored. For an undirected graph,
+we would just normally say \textbf{connected}.
+
+As walk is \textbf{closed} if the end vertex is the same as the
+start vertex and the length is greater than zero. A \textbf{simple
+cycle} is a cycle in which only the start and end vertex is repeated.
+If a graph has no cycle, we would refer it to as an \textbf{acyclic
+graph}. Sometimes, we would also abbreviate directed acyclic graph
+as \textbf{DAG}.
+
+\subsection{Graph Implementation}
+
+
+
+\end{document}
+
+
