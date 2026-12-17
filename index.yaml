@@ -305,7 +305,7 @@ parts:
               title: "Binary Search Tree" }
           - { id: 26gpdvs, status: "===",
               title: "Binary Tree Traversal" }
-          - { id: 26vdrhc, status: "0.0",
+          - { id: 26vdrhc, status: "===",
               title: "Introduction to Graphs" }
 
 

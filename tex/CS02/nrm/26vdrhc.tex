@@ -86,6 +86,8 @@ Here is an example of a digraph.
     \foreach \a/\b in {B/A, C/G, C/F, G/D, F/E}
         \draw[dedge] (\a) -- (\b);
 \end{tikzpicture}
+\caption{}
+\label{fig:26vdrhc-01}
 \end{figure}
 
 Sometimes, a graph can be weighted. Normally, we would consider the
@@ -149,7 +151,134 @@ as \textbf{DAG}.
 
 \subsection{Graph Implementation}
 
+Now let's think about some ways we might implement graphs in C++.
+Just like many other data structures, one way we might go about this
+is using arrays. We can have two arrays that stores vertex and
+edge respectively.
 
+\begin{basicbox}
+\begin{lstlisting}[style=cppstyle]
+struct Edge {
+    char* start;
+    char* end;
+    int weight;
+};
+string vertex_list[MAX_SIZE];
+Edge edge_list[MAX_SIZE];
+\end{lstlisting}
+\end{basicbox}
+
+Of course we want to use pointers because we don't want to copy every
+data whenever we use them. So using Figure \ref{fig:26vdrhc-01},
+our lists would look like the following.
+
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\textbf{Vertex List}\\
+\vspace{0.5\baselineskip}
+\begin{tabular}{c|c|}
+    \hline
+    0 & A\\ \hline
+    1 & B\\ \hline
+    2 & C\\ \hline
+    3 & D\\ \hline
+    4 & E\\ \hline
+    5 & F\\ \hline
+    6 & G\\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\textbf{Edge List}\\
+\vspace{0.5\baselineskip}
+\begin{tabular}{|c|c|c|}
+    \hline
+    0 & 2 & 1\\ \hline
+    0 & 3 & 1\\ \hline
+    0 & 4 & 1\\ \hline
+    1 & 0 & 1\\ \hline
+    1 & 5 & 1\\ \hline
+    2 & 5 & 1\\ \hline
+    2 & 6 & 1\\ \hline
+    5 & 4 & 1\\ \hline
+    6 & 3 & 1\\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+
+As you can see, with this way, time time complexity for operations
+on each list would be $\mathcal{O}(|V|)$ and $\mathcal{O}(|E|)$.
+And the space complexity would be $\mathcal{O}(|V| + |E|)$.
+For example, if we want to find any adjacent nodes or check if
+any nodes are connected, we need to go through the list and will
+give time complexity of $\mathcal{O}(|E|)$. Of course it can be
+logarithmic time if we assume that the list is sorted. But imagine
+manually sorting the list every time the graph changes! It would
+normally cost much more to preserve the sorting than just looking
+through an unsorted list.
+
+But if we think about it, this it not good. Assuming that the
+graph is huge and very dense, the time complexity would be almost
+quadratic for edge. $\mathcal{O}(|V|)$ is fine, but $\mathcal{O}(|E|)$
+is the problem here.
+
+So another way we might implement it is by using \textbf{adjacency
+matrix}. What adjacency matrix does is that we will define a matrix
+$A_{ij}$ such that the value will be $1$ if there exist an edge from
+$i$ to $j$ and $0$ if there is no edge connecting. So using adjacency
+matrix, we can represent Figure \ref{fig:26vdrhc-01} as the following.
+\[
+\begin{array}{c|c|c|c|c|c|c|c|}
+      & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \hline
+    0 & 0 & 0 & 1 & 1 & 1 & 0 & 0 \\ \hline
+    1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 \\ \hline
+    2 & 1 & 0 & 0 & 0 & 0 & 1 & 1 \\ \hline
+    3 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+    4 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+    5 & 0 & 1 & 0 & 0 & 1 & 0 & 0 \\ \hline
+    6 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\ \hline
+\end{array}
+\]
+This matrix would have been symmetric if the graph didn't contain
+any directional edges. But looking at this graph, this is better
+than the previous case! The time complexity of finding adjacent
+nodes or if two nodes are connected can be represented as
+$\mathcal{O}(|V|)$. If any of the edges are weighted, instead of
+putting $1$, we would put their weights and fill the rest with
+impossible numbers that will never appear like $\infty$.
+But adjacency matrix has a huge trade-off! Often times, the graph
+will be sparse, and we will be having lots of $0$ in the matrix.
+And given that the space complexity is quadratic, this isn't a
+good use of allocated memory. That being said, this is a good method
+if the graph is dense or $|V|$ is sufficiently small. But if that's
+not the case, we need to look for different methods.
+
+Another potential way is to only write the ones as the following,
+but replace the activation with the actual ending vertex.
+\[
+\begin{array}{c|ccc}
+    0 & 2 & 3 & 4 \\
+    1 & 0 & 5 &   \\
+    2 & 0 & 5 & 6 \\
+    3 & 0 &   &   \\
+    4 & 0 &   &   \\
+    5 & 1 & 4 &   \\
+    6 & 3 &   &
+\end{array}
+\]
+This way, we have space complexity of $\mathcal{O}(|E|)$, which is
+usually way better than $\mathcal{O}(|V|^2)$. Also, search could be
+faster using binary search, and the rest of the operation would mostly
+remain the same. This can be especially good if we use linked list to
+construct this. This is known as \textbf{adjacency list}. In this
+list, we can store the ending vertex, weight, and pointer to the
+next node. With this implementation, our space complexity can go
+down to $\mathcal{O}(|E| + |V|)$, which depends on each graph.
+And this is it for this note! In the next note, since we discussed
+about data structure here, let's see how we can apply it in real life.
 
 \end{document}
 
