@@ -35,7 +35,6 @@
 * Fun intro to cross entropy and information theory
 * Dynamic Programming in backprop
 * Attention and Transformers
-* Neural Nets in C/C++ from scratch
 * Bigram no torch
 * Training an LLM from scratch with Pytorch
 
