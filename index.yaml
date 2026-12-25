@@ -262,6 +262,12 @@ parts:
           - { id: 26kskdg, status: "0.1",
               title: "Attention and Transformers" }
 
+      - id: gpz
+        title: "Computer Vision"
+        sections:
+          - { id: 26vdskh, status: "===",
+              title: "Introduction to Computer Vision" }
+
 
   - id: CS02
     title: "Competitive Programming"

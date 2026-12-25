@@ -17,7 +17,7 @@ need an elegant solution to fit in the given time frame.
 
 \begin{definition}{}{}
 The \textbf{Time Complexity} of a program denotes the number of
-operations an algorithm executes \cite{CS02-5}.
+operations an algorithm executes \cite{CS02geeksforgeeks}.
 \end{definition}
 
 Please note that the definition above is very basic, and not formal.
@@ -32,7 +32,7 @@ complexity, the efficient the program is.
 The six major complexities are Constant $\mathcal{O}(1)$, Linear
 $\mathcal{O}(n)$, Logarithmic $\mathcal{O}(\log n)$, Quadratic
 $\mathcal{O}(n^2)$, Exponential $\mathcal{O}(2^n)$, and Factorial
-$\mathcal{O}(n!)$ \cite{CS02-8}. We will evaluate the time
+$\mathcal{O}(n!)$ \cite{CS02olawanle}. We will evaluate the time
 complexities of algorithms as we walk through them, but here are
 some simple examples using input/output and loops.
 
@@ -47,7 +47,7 @@ for (int i = 0; i < 5*n; i++) {
 \end{lstlisting}
 \end{basicbox}
 
-is $\mathcal{O}(n)$ \cite{CS02-2}. When we start nesting them,
+is $\mathcal{O}(n)$ \cite{CS02laaksonen}. When we start nesting them,
 it gets horrible. For instance, the following snippet is
 $\mathcal{O}(nm)$.
 
@@ -82,7 +82,7 @@ the time complexity is not linear since the big O is only interested
 in the worst case.
 
 One more thing to note is the order of growth. Consider the graph
-below \cite{CS02-8}.
+below \cite{CS02olawanle}.
 
 \begin{figure}[H]
 \centering
@@ -160,16 +160,16 @@ From the graph above, we can see that some functions grow faster
 than the other. For instance, the constant time has the lowest
 growth rate since it is not growing at all. Next, we can see
 that $\log{n}$ grows slower than $n$, which grows slower than
-$n \log{n}$ \cite{CS02-5}. Generally speaking, anything below
-$\mathcal{O}(n)$ is good while we really want to avoid anything
-beyond the linear time.
+$n \log{n}$ \cite{CS02geeksforgeeks}. Generally speaking,
+anything below $\mathcal{O}(n)$ is good while we really want to
+avoid anything beyond the linear time.
 
 Now big O is important since it is used to compare two algorithms
 that perform the same task. With \textbf{asymptotic analysis},
 we can evaluate and compare algorithms without the inconsistency
-of inputs and machines \cite{CS02-5}. This was a short introduction
-to computing time complexities and big O notation. In the next
-section, we will be discussing fundamental data structures.
+of inputs and machines \cite{CS02geeksforgeeks}. This was a short
+introduction to computing time complexities and big O notation.
+In the next section, we will discuss fundamental data structures.
 
 \end{document}
 
