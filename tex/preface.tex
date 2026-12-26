@@ -78,7 +78,7 @@ the links in the diagram are clickable!
 \begin{tikzpicture}[
     part/.style={
         draw=red!40!black,fill=BrickRed!3,rounded corners=3pt,
-        line width=1pt,text width=3.2cm,align=center
+        line width=1pt,text width=3.2cm,align=center,font=\small
     },
     pre/.style={-{Stealth[length=6pt]},line width=1pt},
     rec/.style={-{Stealth[length=6pt]},line width=0.8pt,dashed}
@@ -92,19 +92,23 @@ the links in the diagram are clickable!
         };%
     }
 
-    \partnode{MATH01}{4,0}{part:MATH01}{Math Olympiad}
-    \partnode{MATH02}{0,0}{part:MATH02}{Linear Algebra}
+    \partnode{MATH01}{0,0}{part:MATH01}{Math Olympiad}
+    \partnode{MATH02}{-4,-2.5}{part:MATH02}{Linear Algebra}
     \partnode{MATH03}{0,-2.5}{part:MATH03}{Multivariable Calculus}
-    \partnode{CS01}{4,-5}{part:CS01}{Machine Learning}
-    \partnode{CS02}{6,-2.5}{part:CS02}{Competitive Programming}
-    \partnode{CS03}{8,0}{part:CS03}{Programming Goodies}
+    \partnode{CS01}{0,-5}{part:CS01}{Machine Learning}
+    \partnode{CS02}{4,-2.5}{part:CS02}{Competitive Programming}
+    \partnode{CS03}{4,0}{part:CS03}{Programming Goodies}
+    \partnode{CS04}{0,-7.5}{part:CS04}{Computer Vision}
 
-    \draw[pre] (MATH03) -- (CS01);
-    \draw[pre] (MATH02) -- (CS01);
-    \draw[rec] (MATH02) -- (MATH03);
-    \draw[rec] (CS02) -- (CS01);
-    \draw[rec] (CS03) -- (CS02);
+    \draw[rec] (MATH01) -- (MATH02);
+    \draw[rec] (MATH01) -- (MATH03);
     \draw[rec] (MATH01) -- (CS02);
+    \draw[rec] (CS03) -- (CS02);
+    \draw[rec] (MATH02) -- (MATH03);
+    \draw[pre] (MATH02) -- (CS01);
+    \draw[pre] (MATH03) -- (CS01);
+    \draw[rec] (CS02) -- (CS01);
+    \draw[pre] (CS01) -- (CS04);
 \end{tikzpicture}
 \tikzexternalenable
 \end{figure}
