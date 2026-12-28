@@ -327,8 +327,8 @@ parts:
       - id: gpz
         title: "Introduction to Computer Vision"
         sections:
-          - { id: 26rzpgd, status: "0.0",
-              title: "KNN Algorithm" }
+          - { id: 26rzpgd, status: "===",
+              title: "Image Classification and kNN" }
 
 
   - id: MISC01

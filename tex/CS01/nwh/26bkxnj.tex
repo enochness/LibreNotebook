@@ -134,6 +134,40 @@ Unlike validation, \textbf{test sets} are used at the end of the
 training to evaluate the finalized model.
 \end{definition}
 
+In addition to prevention of overfitting, validation sets are
+actually very important part of our lives. Say we train a model and
+set its \textbf{hyperparameters} like learning rate, decay rate,
+and more only through the training set. But what if the model
+performs bad on the test set? Then we are pretty much screwed.
+And we should never use test set, or evaluation set, for fine-tuning
+the model. Test sets are very valuable and we don't want to touch
+it except for evaluation whether the model generalized well or not.
+
+So what we do instead, is to split the training set to training and
+validation set. It's usually between $50\%\mathord{\sim}90\%$ and
+it really depends on the model and the problem. If your model and
+data is huge, you might want to have big validation set, whereas it
+would probably be better to keep it small when the problem and the
+model isn't too big.
+
+Another effective way of setting hyperparameter is through a process
+called \textbf{cross-validation}. What we do here is we split the
+training data into the number of some fold say five. Then, what we do
+is use one \textbf{fold} as a validation set and the remaining four
+as the training set. Then, you start fresh and choose another fold
+that has not been a validation set before to use it as validation set
+and the rest as training set. So if you have three settings to try,
+the total run that you will have is $5 \cdot 3 = 15$. Then, you take
+the average of the result, determine the best hyperparameter from
+there, and try it for the final test with the test data.
+
+This approach has pros and cons. Pros would be that it is less
+reliant to luck and can have more stable choice. But the major con is
+that it is expensive and time consuming because you are running $k$
+times more than you would before with $k$ folds. So although this is
+used for research purposes and on smaller datasets, we won't normally
+use it in practice.
+
 We have discussed the fundamental terms and concepts that would
 repeatedly appear in the following notes. Now let's build our
 high level intuitions on ML with the introduction to LLMs!

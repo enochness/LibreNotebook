@@ -5,6 +5,7 @@ build/
 .ipynb_checkpoints/
 .venv/
 out
+assets/datasets/
 
 # librenotebook.enochyu.com
 .hugo_build.lock

@@ -152,18 +152,18 @@ vici''. When the model returns an output, which case do you
 think the model has the higher probability of returning the
 expected output? To answer this question, we must understand
 that models are composed of billions of parameters that are
-trained with countless data. The model likely learned lots
-of texts that includes ``I love dogs'', ``I love coffee'',
-and more. However, for a model dedicated for English,
-it is highly unlikely that it learned another phrase that
-starts with ``Veni, vidi,'' other than ``Veni, vidi, vici'',
-the famous line from Julius Caesar. The model probably
-assigned lots of logits and converted them to probability
-distribution with softmax. While the first case have somewhat
-flat distribution, the second case will likely assign ``vici''
-with high probability like $0.98$ or $0.99$. Therefore, the
-second model has the higher probability of returning the
-expected output. 
+trained with countless data.
+
+The model likely learned lots of texts that includes
+``I love dogs'', ``I love coffee'', and more. However, for a model
+dedicated for English, it is highly unlikely that it learned another
+phrase that starts with ``Veni, vidi,'' other than ``Veni, vidi,
+vici'', the famous line from Julius Caesar. The model probably
+assigned lots of logits and converted them to probability distribution
+with softmax. While the first case have somewhat flat distribution,
+the second case will likely assign ``vici'' with high probability
+like $0.98$ or $0.99$. Therefore, the second model has the higher
+probability of returning the expected output.
 
 Now that we have some intuitions on model outputs, let's
 discuss about post-training.

@@ -4,12 +4,167 @@
 
 \chapter{Introduction to Computer Vision}
 
+In the Machine Learning part of LibreNotebook, we discussed high-level
+overview of few terms used in deep learning. In this note, we are
+going to actually discuss more in details of few of the topics from
+classification to neural nets.
 
+\section{Image Classification and kNN}
 
-\section{KNN Algorithm}
+Since we are focusing on CV on this part, let's first discuss what our
+task is. So as mentioned earlier in the introduction, one of the main
+goals of CV is image classification. Given a photo of a dog or a cat,
+we want the computer to label the picture as a cat or a dog.
 
+Now here is a problem. Unlike us humans, machines don't ``see'' the
+picture. Instead, though there are many different ways, computers get
+RGB values as the input. For example, if an image is $32 \times 32$
+pixels, then its input would be $32 \cdot 32 \cdot 3 = 3072$ numbers.
+We multiply it by three because RGB holds three numbers for each
+R, G, B and we don't count the alpha term for the sake of simplicity.
+So basically what we are doing with dog-cat is that we are throwing
+in 3072 numbers and making the machine classify that into two labels.
 
+But there are some challenges with this approach. Say you moved an
+image by one pixel. To use humans, if the image is sufficiently large,
+the change is negligible. Like we won't even notice the change.
+But for machines, it is receiving a fresh new input. Another challenge
+is the background. You know some pictures that makes you find animals
+hidden in the background. These can be especially difficult for
+computers. Another challenge is \textbf{deformation}. For example,
+cats are deformable. We humans know that a standing cat is a cat,
+whereas it maybe difficult for machine to know that it is a cat if
+it was only trained on sitting cats. Besides these challenges,
+there are much more like illumination and occlusion.
 
+So how do we actually resolve these challenges? A short answer is that
+it is impossible to exhaustively resolve all problems. And as you can
+see, this problem isn't like reversing a linked-list or sorting a
+list of number in $\mathcal{O}(\log n)$. This is very hard! There had
+been few attempts to write an algorithm that classifies images like
+finding edges, corners, and extracting special features from them.
+Although it is an interesting attempt, this is not scalable. We are
+not writing customized algorithms for millions of objects out there.
+
+What we do instead is we take \textbf{data-driven approach}.
+So basically what we do here is we collect ``training data'' and write
+and algorithm that helps machines to learn. We are not writing
+algorithms for machines to answer, but learn. Then, we can test those
+machines on a new image that was not exposed before. There are many
+different algorithms for this, but in this note, we are going to take
+a look at two most famous KNN and Linear Classification.
+
+\subsection{kNN Classifier}
+
+The first approach that we are going to discuss is K-Nearest Neighbor
+(kNN) Classifier. If you have heard of K-Means Clustering, this one is
+a much more simple version of that. In practice, this is rarely used
+and have nothing to do with CNNs, but let's discuss them anyways to
+get intuition on image classification.
+
+The idea behind kNN classifier is very simple. What we are doing is
+literally comparing the input with all its training data pixel by
+pixel. Then, we choose based on kNN. So before getting into how kNN
+is used here, let's first discuss what that algorithm is.
+
+As the name suggests, k-nearest neighbor algorithm literally finds
+the answer from its neighbors. If $k = 1$, then we would be looking
+for 1-nearest neighbor. This is just same as coloring each point
+since 1-nearest neighbor is itself. When $k = 5$, we will look at
+five closest points from a point. Based on the majority vote of the
+five points, our new selection is defined.
+
+Here is what I mean. Say you have a palette plotted with many dots
+either colored in red, green, blue, or yellow. Your $k$ value is
+$10$ and you selected an arbitrary point whose color is not visible
+to you. Around that point, you have three red, four green, one blue,
+and two yellow dots. Because there are more green dots than any other
+dots in those 10 neighbors, your selected point would be green as
+well. So it is majority vote from $k$ neighbors.
+
+Now there are many different ways to measure the distance.
+One way is by using L1 distance defined as the following.
+\[
+d_1(I_1, I_2) = \sum_p \left| I_1^p - I_2^P \right|
+\]
+This is also known as \textbf{Manhattan distance}, but let's call it
+\textbf{L1 distance} here. Another distance metric is \textbf{L2
+distance}.
+\[
+d_2(I_1, I_2) = \sqrt{\sum_p \left(I_1^P - I_2^P \right)^2}
+\]
+This one is also known as the \textbf{Euclidean distance}, but we will
+stick with the term L2 distance because its cooler.
+
+Now when should we use either metrics? Of course there are much more
+ways to measure the distance, but focusing on these two, they do show
+different properties. When you actually graph them, L2 distance is
+less forgiving with big differences, but it is more round compared to
+L1 distance. L1 distance is linear, and if you have sufficiently
+similar differences whether it is many minor differences or one huge
+difference, we would likely get the same distance. But for L2,
+they are different. Since square root function is monotonic,
+let's focus our attention to the terms inside. It is growing
+quadratically and overall, it would be forgiving with many minor
+differences. But when you get a huge difference, it will penalize
+harder than L1. So when you graph them, we can see that L1 is more
+rigid and preserves important features overall, where L2 tends to
+blur a bit on the edge and is generally more ``round.''
+
+Going back to image classification, let's see how they are all
+related. With kNN classifier, what we basically do is compare training
+and test image pixel by pixel and calculate distance from there.
+Then, what we do is find the nearest neighbors with the distance and
+determine our label based on them with kNN algorithm. Pretty simple!
+Here is an implementation.
+
+\begin{cppbox}[rlink=CS04/26rzpgd-1.ipynb]{26rzpgd-01}{26rzpgd-01}
+\begin{lstlisting}[style=pystyle]
+class KNN:
+    def __init__(self):
+        pass
+
+    def train(self, x, y):
+        self.xt = np.array(x)
+        self.yt = np.array(y)
+        
+    def forward(self, x, k):
+        num_iter = x.shape[0]
+        ypred = np.zeros(x.shape[0])
+
+        for i in range(num_iter):
+            #dist = np.sum(np.abs(self.xt - x[i,:]), axis=1)
+            #dist = np.sqrt(np.sum(np.square(self.xt - x[i,:]), axis=1))
+            dist = np.sum(np.square(self.xt - x[i,:]), axis=1)
+            klabel = self.yt[np.argsort(dist)[:k]]
+            kcount = np.zeros(k)
+
+            for j in range(k):
+                for l in range(k):
+                    if klabel[j] == klabel[l]:
+                        kcount[j] += 1
+            ypred[i] = klabel[np.argmax(kcount)]
+
+        return ypred
+\end{lstlisting}
+\end{cppbox}
+
+The full explanation of the notebook is available in this
+\href{https://youtu.be/nZMjyiOcZC0}{YouTube video}.
+
+As you can see above, this thing doesn't work. It is influenced much
+by the background and have no ways to extract meaningful features.
+Also, we can see that the training and inference have time complexity
+of $\mathcal{O}(1)$ and $\mathcal{O}(n)$ respectively. This is bad!
+The training is very quick because it doesn't do anything,
+but searching takes forever. I mean imagine. An LLM compares your
+prompt with every text on the internet, yuk. It will take years and
+it just won't work. In practice, its actually the opposite as well.
+It is okay for a training to take long and be expensive, but inference
+should be relatively fast and cheap.
+
+Finally, our hyperparameters here are $k$ and distance. Because we
+discussed about this earlier, let's move on to the next classifier.
 
 \end{document}
 
