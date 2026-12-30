@@ -1,0 +1,247 @@
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Linear Classifier and Regularization}
+
+We discussed a potential method to classify images, and it wasn't
+very good. The inference would take too long and just doesn't work
+since we cannot just literally store and use all the data we have
+every time we make predictions. A potential way of avoiding is
+through linear classifier and in this section, we will see how
+linear classifiers work and will worry about training it later when
+we discuss Convolutional Neural Networks because it overlaps.
+
+As we discussed earlier in Part~\ref{part:CS01}, we are going to have
+two functions: the \textbf{score function} and the \textbf{loss
+function}. For our score function, we are going to have two inputs
+of the image itself and trained parameters.
+\[
+f(x, W) = Wx + b
+\]
+If this looks familiar, this is literally a single neuron! In the
+case of CIFAR-10, $f(x, W)$ and $b$ would be a matrix of $10 \times 1$
+while $W$ is $10 \times 3072$ and $x$ is $3072 \times 1$. We do need
+the bias here because apparently, adding bias helps it to be more
+expressive.
+\[
+\underbrace{
+\begin{bmatrix}
+    w_{11}   & w_{12}   & \cdots & w_{1,3072}  \\
+    w_{21}   & w_{22}   & \cdots & w_{2,3072}  \\
+    \vdots   & \vdots   & \ddots & \vdots      \\
+    w_{10,1} & w_{10,2} & \cdots & w_{10,3072}
+\end{bmatrix}}_W
+\underbrace{
+\begin{bmatrix}
+    x_1     \\
+    x_2     \\
+    \vdots  \\
+    x_{3072}
+\end{bmatrix}}_x
++
+\underbrace{
+\begin{bmatrix}
+    b_1    \\
+    b_2    \\
+    \vdots \\
+    b_{10}
+\end{bmatrix}}_b
+=
+\underbrace{
+\begin{bmatrix}
+    z_1    \\
+    z_2    \\
+    \vdots \\
+    z_{10}
+\end{bmatrix}}_\text{scores}
+\]
+Another way of writing this is by using the \textbf{bias trick}.
+Instead of keeping track of two different matrices, we can simply
+combine them into one add one more row for $x$ with $1$. This way,
+we have the same computation and less potential errors.
+\[
+\underbrace{
+\begin{bmatrix}
+    \color{Red}{w_{11}} &
+        \color{Red}{w_{12}}     & \color{Red}{\cdots} &
+        \color{Red}{w_{1,3072}} & \color{Red}{b_1}    \\
+    \color{Blue}{w_{21}} &
+        \color{Blue}{w_{22}}     & \color{Blue}{\cdots} &
+        \color{Blue}{w_{2,3072}} & \color{Blue}{b_2}    \\
+    \color{Green}{w_{31}} &
+        \color{Green}{w_{32}}       & \color{Green}{\cdots} &
+        \color{Green}{w_{3,3072}}   & \color{Green}{b_3}    \\
+    \vdots & \vdots & \ddots & \vdots & \vdots \\
+    \color{Orange}{w_{10,1}} &
+        \color{Orange}{w_{10,2}}    & \color{Orange}{\cdots} &
+        \color{Orange}{w_{10,3072}} & \color{Orange}{b_{10}}
+\end{bmatrix}}_W
+\underbrace{
+\begin{bmatrix}
+    x_1      \\
+    x_2      \\
+    \vdots   \\
+    x_{3072} \\
+    1
+\end{bmatrix}}_x
+=
+\underbrace{
+\begin{bmatrix}
+    \color{Red}{z_1}      \\
+    \color{Blue}{z_2}     \\
+    \color{Green}{z_3}    \\
+    \vdots                \\
+    \color{Orange}{z_{10}}
+\end{bmatrix}}_\text{scores}
+\]
+Now let's take a look at this parameter matrix. One way to think
+about this matrix $W$ (I will write $W$ as the combined one) is that
+each row is a ``template'' of each image. You take the dot product
+of each row, or template, with the input image and how well they match
+becomes the score. Another way of thing this is as literal linear
+function, but in very high dimension. So in some vector space,
+a certain direction will exhibit properties of cat, other direction
+will show cars, and so one, where the direction represents the meaning
+in this certain vector space. But the problem about this classifier
+that this is literally linear. When a linear function in some high
+dimensional vector space cannot capture the training dataset,
+then this approach won't work very well.
+
+We got our scoring function, and now we need to score the score
+function. I won't go too much into the loss function and what it
+does from what we covered it in Part~\ref{part:CS01}, but a general
+equation can look like the following if we decide to average the loss
+per examples, where $y_i$ is the \textbf{ground truth}.
+\[
+L = \frac{1}{n} \sum_{i=0}^{n-1} L_i (f(x_i, W), y_i)
+\]
+A loss function that we haven't discussed yet is \textbf{Multiclass
+Support Vector Machine}, or SVM loss. Here is the equation of the
+loss function given $s = f(x_i; W)$.
+\[
+L_i = \sum_{j \neq y_i} \max(0, s_j - s_{y_i} + \Delta)
+\]
+Here, $\Delta$ is another hyperparameter and what we are doing with
+SVM is that we are basically saying that the scores for other classes
+are good enough if the difference between the ground truth and their
+score is below some certain constant $\Delta$. But if their difference
+is not big enough (bigger than $\Delta$), then we are going to count
+it towards the loss. This method of counting is also referred to as
+the \textbf{hinge loss}.
+
+But we have a slight problem here. The problem is that our loss
+could be small in training set, but could actually be quite big
+in the test set because of overfitting and unregularized weights.
+
+\begin{important}
+In general, we want to have higher loss in training set and lower
+loss in testing set.
+\end{important}
+
+So what we do is we generalize it. Consider the following function
+called \textbf{regularization penalty}
+\[
+R(W) = \sum_i \sum_j W_{ij}^2
+\]
+So what we are basically doing here is we are finding the square of
+each weights and adding them. This is L2 regularization and we could
+also do
+\[
+R(W) = \sum_i \sum_j |W_{ij}|
+\]
+for L1 regularization. Using either of these regularization promises
+different things. As you can see, with L2, values very close to
+zero will not contribute as much to the loss since we are going to
+square it. But the value that is quite big and is further away from
+the standard deviation will get larger penalty. In other words,
+we will have more well spread parameter values with L2 regularization
+but we will likely see more zeros with L1 regularization.
+
+Continuing, we can update our loss function with the
+\textbf{regularization loss} in addition to the \textbf{data loss}.
+\[
+L = \frac{1}{n} \sum_i \sum_{j \neq y_i}
+        \max(0, s_j - s_{y_i} + \Delta)
+        + \lambda R(W)
+\]
+Here, $\lambda$ is another hyperparameter. But an interesting thing
+is that notice that $y_k$ is influenced by the weights. Meaning,
+if weights are too big and we have some $\Delta$, where regularized
+with $\lambda$, $\Delta$ here is kinda pointless because they are
+referring to the same thing at the end. So it is common to set
+$\Delta = 1.0$ without caring about it as another hyperparameter.
+Now let's see how we might implement this in code.
+
+\begin{basicbox}
+\begin{lstlisting}[style=pystyle]
+def loss(x, y, W):
+    delta = 1.0
+    N = x.shape[0]
+    scores = W @ x.T
+
+    margin = np.maximum(0, scores - scores[y, np.arange(N)] + delta)
+    margin[y, np.arange(N)] = 0
+
+    data_loss = np.sum(margin) / N
+    regularization_loss = np.sum(W ** 2) * LAMBDA_VALUE
+    loss = data_loss + regularization_loss
+
+    return loss
+\end{lstlisting}
+\end{basicbox}
+
+Continuing, let's discuss about softmax function since I don't think
+we discussed it thoroughly in previous notes.
+
+The softmax is particularly good for tasks like classification because
+it gives raw probability of the scores. Okay, it's actually not a
+probability, and it shouldn't be described as probability because it
+is not, but we will get back to it soon.
+
+The general equation for softmax can be written as the following.
+\[
+P = \frac{e^{s_k}}{\sum_j e^{s_j}}
+\]
+So what we are basically doing here is exponentiating all the scores,
+and dividing them by the total sum. Doing this gives as a value
+between $0$ and $1$ inclusive and the sum of all the values would be
+equal to one. So what we did is convert the logits, or the raw scores,
+into some positive ``probability'' between $0$ and $1$ so that no
+scores would be negative and we get a nice probability looking
+score.
+
+If we want to find the loss, we can use \textbf{negative
+log-likelihood}. Also just a heads up, $\log$ here means natural log,
+and the base would almost always be $e$ unless otherwise stated.
+In calculus courses I took I always learned $\log$ as the logarithm
+with base $10$ and $\ln$ as the natural log, but anywhoo, we use
+$\log$ in code as well so it matches.
+
+What we do is we take the logarithm of the likelihood, or the
+normalized probabilities with softmax. Then we will end up with
+some negative number where it is very small when close to zero and
+closer to zero when close to one. But our view of loss function is
+that we want to decrease it, not increase it. So we take the negative
+of it as loss and everything is flipped now cleanly.
+
+Now the problem with the softmax is that since we are exponentiating
+the values, the values might be too big and cause overflow or memory
+issues. That's why we use $C$ such that $\log C = -\max_j f_j$ to use
+\[
+P
+= \frac{C e^{s_k}}{C \sum_j e^{s_j}}
+= \frac{e^{s_k + \log C}}{C \sum_j e^{s_j + \log C}}
+\]
+to prevent the values from blowing up. This changes the probability
+of the softmax and that's why I believe we shouldn't consider the
+output as probabilities. Ultimately, all that matters is the order
+and we just have nice probability-like representation of the scores
+with softmax.
+
+This is it for this section! In the next note, we are going to extend
+what we discussed here with neural networks.
+
+\end{document}
+
+

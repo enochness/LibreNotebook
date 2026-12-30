@@ -214,7 +214,7 @@ parts:
 
 
   - id: CS01
-    title: "Machine Learning"
+    title: "Introduction to Machine Learning"
     notes:
       - id: zjv
         title: "Fundamental Math for Machine Learning"
@@ -329,6 +329,8 @@ parts:
         sections:
           - { id: 26rzpgd, status: "===",
               title: "Image Classification and kNN" }
+          - { id: 26gpkhr, status: "===",
+              title: "Linear Classifier and Regularization" }
 
 
   - id: MISC01
