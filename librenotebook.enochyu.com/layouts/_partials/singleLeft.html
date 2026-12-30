@@ -14,7 +14,7 @@
   {{ range hugo.Data.index.parts }}
     {{ $part := . }}
     {{ $num := 0 }}
-    {{ if not (hasPrefix .id "MISC") }}
+    {{ if ne .numbered false }}
       {{ $n = add $n 1 }}
       {{ $num = $n }}
     {{ end }}

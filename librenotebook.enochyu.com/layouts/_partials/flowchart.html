@@ -1,3 +1,12 @@
+{{- $roman := slice "" "I" "II" "III" "IV" "V" "VI" "VII" "VIII" "IX" "X" -}}
+{{- $num := dict -}}
+{{- $n := 0 -}}
+{{- range hugo.Data.index.parts -}}
+  {{- if ne .numbered false -}}
+    {{- $n = add $n 1 -}}
+    {{- $num = merge $num (dict .id (index $roman $n)) -}}
+  {{- end -}}
+{{- end -}}
 <svg class="index-flowchart" viewBox="-175 -65 1150 880" role="img"
      aria-label="Flowchart of LibreNotebook">
   <defs>
@@ -8,102 +17,102 @@
     </marker>
   </defs>
 
-  <!-- MATH01 to MATH02 -->
+  <!-- mo to la -->
   <line class="index-flowchart-edge index-flowchart-rec"
         marker-end="url(#index-flowchart-arrow)"
         x1="312" y1="55" x2="88" y2="195"/>
-  <!-- MATH01 to MATH03 -->
+  <!-- mo to mv -->
   <line class="index-flowchart-edge index-flowchart-rec"
         marker-end="url(#index-flowchart-arrow)"
         x1="400" y1="55" x2="400" y2="195"/>
-  <!-- MATH01 to CS02 -->
+  <!-- mo to cp -->
   <line class="index-flowchart-edge index-flowchart-rec"
         marker-end="url(#index-flowchart-arrow)"
         x1="488" y1="55" x2="712" y2="195"/>
-  <!-- CS03 to CS02 -->
+  <!-- pg to cp -->
   <line class="index-flowchart-edge index-flowchart-rec"
         marker-end="url(#index-flowchart-arrow)"
         x1="800" y1="55" x2="800" y2="195"/>
-  <!-- MATH02 to MATH03 -->
+  <!-- la to mv -->
   <line class="index-flowchart-edge index-flowchart-rec"
         marker-end="url(#index-flowchart-arrow)"
         x1="165" y1="250" x2="235" y2="250"/>
-  <!-- MATH02 to CS01 -->
+  <!-- la to ml -->
   <line class="index-flowchart-edge"
         marker-end="url(#index-flowchart-arrow)"
         x1="88" y1="305" x2="312" y2="445"/>
-  <!-- MATH03 to CS01 -->
+  <!-- mv to ml -->
   <line class="index-flowchart-edge"
         marker-end="url(#index-flowchart-arrow)"
         x1="400" y1="305" x2="400" y2="445"/>
-  <!-- CS02 to CS01 -->
+  <!-- cp to ml -->
   <line class="index-flowchart-edge index-flowchart-rec"
         marker-end="url(#index-flowchart-arrow)"
         x1="712" y1="305" x2="488" y2="445"/>
-  <!-- CS01 to CS04 -->
+  <!-- ml to cv -->
   <line class="index-flowchart-edge"
         marker-end="url(#index-flowchart-arrow)"
         x1="400" y1="555" x2="400" y2="695"/>
-  <!-- MATH01 (400, 0) -->
-  <a href="/math01/">
+  <!-- mo (400, 0) -->
+  <a href="/mo/">
     <rect class="index-flowchart-node" rx="10"
           x="235" y="-55" width="330" height="110"/>
-    <text class="index-flowchart-part" x="400" y="-8">Part I</text>
+    <text class="index-flowchart-part" x="400" y="-8">Part {{ $num.mo }}</text>
     <text class="index-flowchart-title" x="400" y="24">
       Math Olympiad
     </text>
   </a>
 
-  <!-- MATH02 (0, 250) -->
-  <a href="/math02/">
+  <!-- la (0, 250) -->
+  <a href="/la/">
     <rect class="index-flowchart-node" rx="10"
           x="-165" y="195" width="330" height="110"/>
-    <text class="index-flowchart-part" x="0" y="242">Part II</text>
+    <text class="index-flowchart-part" x="0" y="242">Part {{ $num.la }}</text>
     <text class="index-flowchart-title" x="0" y="274">
       Linear Algebra
     </text>
   </a>
-  <!-- MATH03 (400, 250) -->
-  <a href="/math03/">
+  <!-- mv (400, 250) -->
+  <a href="/mv/">
     <rect class="index-flowchart-node" rx="10"
           x="235" y="195" width="330" height="110"/>
-    <text class="index-flowchart-part" x="400" y="242">Part III</text>
+    <text class="index-flowchart-part" x="400" y="242">Part {{ $num.mv }}</text>
     <text class="index-flowchart-title" x="400" y="274">
       Multivariable Calculus
     </text>
   </a>
-  <!-- CS01 (400, 500) -->
-  <a href="/cs01/">
+  <!-- ml (400, 500) -->
+  <a href="/ml/">
     <rect class="index-flowchart-node" rx="10"
           x="235" y="445" width="330" height="110"/>
-    <text class="index-flowchart-part" x="400" y="492">Part IV</text>
+    <text class="index-flowchart-part" x="400" y="492">Part {{ $num.ml }}</text>
     <text class="index-flowchart-title" x="400" y="524">
       Machine Learning
     </text>
   </a>
-  <!-- CS02 (800, 250) -->
-  <a href="/cs02/">
+  <!-- cp (800, 250) -->
+  <a href="/cp/">
     <rect class="index-flowchart-node" rx="10"
           x="635" y="195" width="330" height="110"/>
-    <text class="index-flowchart-part" x="800" y="242">Part V</text>
+    <text class="index-flowchart-part" x="800" y="242">Part {{ $num.cp }}</text>
     <text class="index-flowchart-title" x="800" y="274">
       Competitive Programming
     </text>
   </a>
-  <!-- CS03 (800, 0) -->
-  <a href="/cs03/">
+  <!-- pg (800, 0) -->
+  <a href="/pg/">
     <rect class="index-flowchart-node" rx="10"
           x="635" y="-55" width="330" height="110"/>
-    <text class="index-flowchart-part" x="800" y="-8">Part VI</text>
+    <text class="index-flowchart-part" x="800" y="-8">Part {{ $num.pg }}</text>
     <text class="index-flowchart-title" x="800" y="24">
       Programming Goodies
     </text>
   </a>
-  <!-- CS04 (400, 750) -->
-  <a href="/cs04/">
+  <!-- cv (400, 750) -->
+  <a href="/cv/">
     <rect class="index-flowchart-node" rx="10"
           x="235" y="695" width="330" height="110"/>
-    <text class="index-flowchart-part" x="400" y="742">Part VII</text>
+    <text class="index-flowchart-part" x="400" y="742">Part {{ $num.cv }}</text>
     <text class="index-flowchart-title" x="400" y="774">
       Computer Vision
     </text>

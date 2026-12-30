@@ -92,23 +92,23 @@ the links in the diagram are clickable!
         };%
     }
 
-    \partnode{MATH01}{0,0}{part:MATH01}{Math Olympiad}
-    \partnode{MATH02}{-4,-2.5}{part:MATH02}{Linear Algebra}
-    \partnode{MATH03}{0,-2.5}{part:MATH03}{Multivariable Calculus}
-    \partnode{CS01}{0,-5}{part:CS01}{Machine Learning}
-    \partnode{CS02}{4,-2.5}{part:CS02}{Competitive Programming}
-    \partnode{CS03}{4,0}{part:CS03}{Programming Goodies}
-    \partnode{CS04}{0,-7.5}{part:CS04}{Computer Vision}
+    \partnode{mo}{0,0}{part:mo}{Math Olympiad}
+    \partnode{la}{-4,-2.5}{part:la}{Linear Algebra}
+    \partnode{mv}{0,-2.5}{part:mv}{Multivariable Calculus}
+    \partnode{ml}{0,-5}{part:ml}{Machine Learning}
+    \partnode{cp}{4,-2.5}{part:cp}{Competitive Programming}
+    \partnode{pg}{4,0}{part:pg}{Programming Goodies}
+    \partnode{cv}{0,-7.5}{part:cv}{Computer Vision}
 
-    \draw[rec] (MATH01) -- (MATH02);
-    \draw[rec] (MATH01) -- (MATH03);
-    \draw[rec] (MATH01) -- (CS02);
-    \draw[rec] (CS03) -- (CS02);
-    \draw[rec] (MATH02) -- (MATH03);
-    \draw[pre] (MATH02) -- (CS01);
-    \draw[pre] (MATH03) -- (CS01);
-    \draw[rec] (CS02) -- (CS01);
-    \draw[pre] (CS01) -- (CS04);
+    \draw[rec] (mo) -- (la);
+    \draw[rec] (mo) -- (mv);
+    \draw[rec] (mo) -- (cp);
+    \draw[rec] (pg) -- (cp);
+    \draw[rec] (la) -- (mv);
+    \draw[pre] (la) -- (ml);
+    \draw[pre] (mv) -- (ml);
+    \draw[rec] (cp) -- (ml);
+    \draw[pre] (ml) -- (cv);
 \end{tikzpicture}
 \tikzexternalenable
 \end{figure}

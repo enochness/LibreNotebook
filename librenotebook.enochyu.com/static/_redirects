@@ -1,0 +1,16 @@
+/math01 /mo/ 301
+/math01/* /mo/:splat 301
+/math02 /la/ 301
+/math02/* /la/:splat 301
+/math03 /mv/ 301
+/math03/* /mv/:splat 301
+/cs01 /ml/ 301
+/cs01/* /ml/:splat 301
+/cs02 /cp/ 301
+/cs02/* /cp/:splat 301
+/cs03 /pg/ 301
+/cs03/* /pg/:splat 301
+/cs04 /cv/ 301
+/cs04/* /cv/:splat 301
+/misc01 /ap/ 301
+/misc01/* /ap/:splat 301

@@ -1,7 +1,7 @@
 # LibreNotebook Index
 
 parts:
-  - id: MATH01
+  - id: mo
     title: "Math Olympiad"
     notes:
       - id: swr
@@ -103,7 +103,7 @@ parts:
               title: "Proving and Problem Solving Tips" }
 
 
-  - id: MATH02
+  - id: la
     title: "Linear Algebra"
     notes:
       - id: cgb
@@ -161,7 +161,7 @@ parts:
               title: "Practice Problems" }
 
 
-  - id: MATH03
+  - id: mv
     title: "Multivariable Calculus"
     notes:
       - id: qyk
@@ -213,7 +213,7 @@ parts:
               title: "Lagrange Multipliers" }
 
 
-  - id: CS01
+  - id: ml
     title: "Introduction to Machine Learning"
     notes:
       - id: zjv
@@ -263,7 +263,19 @@ parts:
               title: "Attention and Transformers" }
 
 
-  - id: CS02
+  - id: cv
+    title: "Computer Vision"
+    notes:
+      - id: gpz
+        title: "Introduction to Computer Vision"
+        sections:
+          - { id: 26rzpgd, status: "===",
+              title: "Image Classification and kNN" }
+          - { id: 26gpkhr, status: "===",
+              title: "Linear Classifier and Regularization" }
+
+
+  - id: cp
     title: "Competitive Programming"
     notes:
       - id: sbn
@@ -309,7 +321,7 @@ parts:
               title: "Introduction to Graphs" }
 
 
-  - id: CS03
+  - id: pg
     title: "Programming Goodies"
     notes:
       - id: sbm
@@ -321,20 +333,9 @@ parts:
               title: "Pointers" }
 
 
-  - id: CS04
-    title: "Computer Vision"
-    notes:
-      - id: gpz
-        title: "Introduction to Computer Vision"
-        sections:
-          - { id: 26rzpgd, status: "===",
-              title: "Image Classification and kNN" }
-          - { id: 26gpkhr, status: "===",
-              title: "Linear Classifier and Regularization" }
-
-
-  - id: MISC01
+  - id: ap
     title: "Appendix"
+    numbered: false
     notes:
       - id: mql
         title: "Solutions for Linear Algebra"

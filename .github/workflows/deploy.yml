@@ -38,6 +38,16 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Check part order
+        shell: bash
+        run: |
+          diff \
+            <(sed -n 's/^  - id: *//p' index.yaml) \
+            <(sed -nE 's#^\\subfile\{tex/([^/}]+)/.*#\1#p' main.tex) || {
+            echo "ERROR: Different part order in index.yaml and main.tex"
+            exit 1
+          }
+
       - name: Convert TeX to HTML
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
