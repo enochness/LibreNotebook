@@ -1,9 +1,9 @@
 # To Do
 
 ## LaTeX
-* Figure out mdframed + tcolorbox with lstlisting break CS02
+* Figure out mdframed + tcolorbox with lstlisting break cp
 
-## MATH01 
+## mo
 * Fermat point
   * Given that P is a fermat's point in a triangle ABC with all angles
     less than 120, show OA + OB + OC \geq PA + PB + PC. (O in ABC)
@@ -17,10 +17,9 @@
   * Pascal Problem
 * nine point
 * 닮음의 중심부터 논증기하  주제들..
-* MATH0101.26003
+* mo/vyt/26gkffw
   * Schur’s Inequality (Convexity Arguments)
-  * Examples
-* MATH0105
+* mo/yhs
   * Lagrange Interpolation
   * Descartes’ Rule of Signs
   * Reducibility and Irreducibility
@@ -30,15 +29,18 @@
   * Root-Bounding Techniques
 * Qudratic Residue
 * (a^m - 1, a^n - 1) = a^{(m, n) - 1}
+* Cauchy FE Variants, pexider FE
+* Pell's Equation
+* Primitive Root Modulo n
 
-## CS01
+## ml
 * Fun intro to cross entropy and information theory
 * Dynamic Programming in backprop
 * Attention and Transformers
 * Bigram no torch
 * Training an LLM from scratch with Pytorch
 
-## CS02
+## cp
 * Fast I/O
 * Search
   * Linear Search

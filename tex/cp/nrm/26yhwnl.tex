@@ -29,7 +29,7 @@ finishes, it is highly likely that we will be using queue.
 Now there are two famous ways of implementing queues with first one
 being arrays.
 
-\begin{cppbox}[rlink=CS02/nrm/26yhwnl-01.cpp]{26yhwnl-01}{26yhwnl-01}
+\begin{cppbox}[rlink=cp/nrm/26yhwnl-01.cpp]{26yhwnl-01}{26yhwnl-01}
 \begin{lstlisting}[style=cppstyle]
 bool isEmpty();
 bool isFull();
@@ -166,7 +166,7 @@ int mod(int a, int n) {
 Also, others are pretty much the same except that we are using
 different numbers. Here is na example with \verb|enqueue| function.
 
-\begin{cppbox}[rlink=CS02/nrm/26yhwnl-02.cpp]{26yhwnl-02}{26yhwnl-02}
+\begin{cppbox}[rlink=cp/nrm/26yhwnl-02.cpp]{26yhwnl-02}{26yhwnl-02}
 \begin{lstlisting}[style=cppstyle]
 void enqueue(int x) {
     if (isFull()) {
@@ -240,7 +240,7 @@ at the end, which costs linear time for dequeue and front. Because we
 need to ensure constant time for all operations for queue, we will
 keep one more pointer to the front.
 
-\begin{cppbox}[rlink=CS02/nrm/26yhwnl-03.cpp]{26yhwnl-03}{26yhwnl-03}
+\begin{cppbox}[rlink=cp/nrm/26yhwnl-03.cpp]{26yhwnl-03}{26yhwnl-03}
 \begin{lstlisting}[style=cppstyle]
 struct Node {
     int data;

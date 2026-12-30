@@ -82,7 +82,7 @@ complexity is $\mathcal{O}(1)$ in the best scenario and
 $\mathcal{O}(n)$ in the worst, or normal, case. With this in mind,
 let's code this up!
 
-\begin{cppbox}[rlink=CS02/nrm/26gpdvs-01.cpp]{26gpdvs-01}{26gpdvs-01}
+\begin{cppbox}[rlink=cp/nrm/26gpdvs-01.cpp]{26gpdvs-01}{26gpdvs-01}
 \begin{lstlisting}[style=cppstyle]
 void traverse(Node* root) {
     std::queue<Node*> Q;
@@ -186,7 +186,7 @@ case would be $\mathcal{O}(\log n)$. Now let's code these up!
 
 The solution to this problem is rather simple if we use recursion.
 
-\begin{cppbox}[rlink=CS02/nrm/26gpdvs-02.cpp]{26gpdvs-02}{26gpdvs-02}
+\begin{cppbox}[rlink=cp/nrm/26gpdvs-02.cpp]{26gpdvs-02}{26gpdvs-02}
 \begin{lstlisting}[style=cppstyle]
 void preorderTraversal(Node* root) {
     if (root == nullptr) return;
